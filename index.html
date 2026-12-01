@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Workout Log">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Workout Log</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{
+  --bg:#f4f4f2; --card:#ffffff; --fg:#111111; --muted:#6d6d6a; --line:#e3e3df;
+  --accent:#111111; --onaccent:#ffffff; --done:#1f7a4d; --input:#f1f1ee;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c0c0c; --card:#1a1a19; --fg:#f4f4f2; --muted:#9a9a96; --line:#2c2c2a;
+  --accent:#f4f4f2; --onaccent:#111111; --done:#4cc38a; --input:#262625; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0c0c; --card:#1a1a19; --fg:#f4f4f2; --muted:#9a9a96; --line:#2c2c2a;
+  --accent:#f4f4f2; --onaccent:#111111; --done:#4cc38a; --input:#262625; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.35;
+  -webkit-tap-highlight-color:transparent;
+  padding-top:max(16px,env(safe-area-inset-top,0px));
+  padding-bottom:calc(110px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:clamp(28px,9vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:4px 0 0;text-wrap:balance;overflow-wrap:anywhere}
+.intro{color:var(--muted);font-size:14px;margin:8px 0 0}
+.card{background:var(--card);border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:14px}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.card-head h2{font-size:22px;font-weight:800;margin:0}
+.badge{font-weight:800;font-size:15px}
+.note{font-size:13px;color:var(--muted);margin:0}
+.line{display:flex;flex-direction:column;gap:2px}
+.line b{font-weight:600;font-size:17px}
+.line span{font-size:13px;color:var(--muted)}
+.ex{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
+.ex:first-of-type{border-top:0;padding-top:0}
+.ex-title{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ex-title b{font-size:18px;font-weight:800;min-width:0;overflow-wrap:anywhere}
+.ex-title em{font-style:normal;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.set{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 48px;gap:8px;align-items:end}
+.set .n{font-weight:800;color:var(--muted);text-align:center;line-height:48px}
+.set .tgt{grid-column:2 / 4;font-size:12px;color:var(--muted);margin-top:-4px}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;min-width:0}
+input[type=number],input[type=text],input[type=date],textarea{font:inherit;font-size:19px;font-weight:600;color:var(--fg);background:var(--input);
+  border:2px solid transparent;border-radius:12px;padding:10px;width:100%;min-width:0;min-height:48px;font-variant-numeric:tabular-nums;
+  -webkit-appearance:none;appearance:none;margin:0}
+input[type=date]{font-size:17px}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+textarea{font-size:16px;font-weight:400;min-height:80px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+button{touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chk{height:48px;width:48px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--muted);font-size:20px;cursor:pointer;padding:0}
+.chk[aria-pressed=true]{background:var(--done);border-color:var(--done);color:#fff}
+.setbtns{display:flex;gap:8px}
+.mini{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.mini:disabled{opacity:.35;cursor:default}
+.btn{font:inherit;font-weight:800;font-size:17px;border:0;border-radius:999px;padding:16px;min-height:52px;cursor:pointer;background:var(--accent);color:var(--onaccent);width:100%}
+.btn.ghost{background:transparent;color:var(--fg);border:2px solid var(--line)}
+.theme{font:inherit;font-size:13px;font-weight:600;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;white-space:nowrap}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:var(--bg);border-top:1px solid var(--line);z-index:5}
+.bar>div{max-width:560px;margin:0 auto;display:flex;gap:10px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.progress{font-size:13px;color:var(--muted);font-weight:600}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--onaccent);
+  padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;max-width:90%;text-align:center;z-index:6}
+.paste{font-size:12px;font-family:ui-monospace,monospace;white-space:pre;overflow-x:auto;background:var(--input);border-radius:12px;padding:10px;color:var(--fg);
+  -webkit-user-select:text;user-select:text}
+.err{color:var(--fg)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div class="eyebrow" id="eyebrow">Loading…</div>
+      <button class="theme" id="theme" type="button" aria-label="Change color theme">Auto</button>
+    </div>
+    <h1 id="title"></h1>
+    <p class="intro" id="intro"></p>
+  </header>
+
+  <div class="card" id="metaCard" hidden>
+    <div class="meta">
+      <label class="f">Date<input id="date" type="date"></label>
+      <label class="f">Bodyweight (lb)<input id="bw" type="number" inputmode="decimal" step="any" placeholder="optional"></label>
+    </div>
+    <div class="progress" id="progress" aria-live="polite"></div>
+  </div>
+
+  <div id="sections"></div>
+
+  <section class="card" id="endCard" hidden>
+    <label class="f">Session notes<textarea id="notes" placeholder="How did it feel? Anything to change next time?"></textarea></label>
+    <div id="paste" class="paste" hidden></div>
+    <button class="btn ghost" id="reset" type="button">Start a fresh log</button>
+  </section>
+</div>
+
+<div class="bar"><div>
+  <button class="btn" id="copy" type="button">Copy for Google Sheets</button>
+</div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+"use strict";
+var MIN_SETS = 3, MAX_SETS = 5;
+var DEFAULT_WORKOUT = "strength-p1-w1-d1";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- theme: Auto / Light / Dark ---------- */
+var THEME_KEY = "workoutlog-theme";
+var themes = ["auto","light","dark"];
+function applyTheme(t){
+  if(t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  else document.documentElement.removeAttribute("data-theme");
+  $("theme").textContent = t === "auto" ? "Auto" : t === "light" ? "Light" : "Dark";
+}
+var theme = "auto"; try{ theme = localStorage.getItem(THEME_KEY) || "auto"; }catch(e){}
+applyTheme(theme);
+$("theme").onclick = function(){
+  theme = themes[(themes.indexOf(theme)+1) % themes.length];
+  try{ localStorage.setItem(THEME_KEY, theme); }catch(e){}
+  applyTheme(theme);
+};
+
+/* ---------- helpers ---------- */
+function el(tag, cls, text){ var n = document.createElement(tag); if(cls) n.className = cls; if(text != null) n.textContent = text; return n; }
+function today(){ var d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function fmtTime(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function toast(m){ var t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(function(){ t.hidden = true; }, 2600); }
+function clean(s){ return String(s == null ? "" : s).replace(/[\t\r\n]+/g," ").trim(); }
+
+/* ---------- state ---------- */
+var W, KEY, LIFTS = [];
+var state = {date:"", bw:"", notes:"", sets:{}, count:{}};
+function load(){ try{ var s = localStorage.getItem(KEY); if(s) state = Object.assign(state, JSON.parse(s)); }catch(e){} state.sets = state.sets || {}; state.count = state.count || {}; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function key(lift,i){ return lift.id+"-"+(i+1); }
+function setCount(lift){
+  var n = state.count[lift.id] || lift.sets.length;
+  return Math.max(MIN_SETS, Math.min(MAX_SETS, n));
+}
+function targetFor(lift, i){
+  var v = i < lift.sets.length ? lift.sets[i] : lift.sets[lift.sets.length-1];
+  if(v === "max") return "Max reps";
+  if(typeof v === "number") return v+" reps";
+  return String(v);
+}
+function liftTag(lift){
+  var s = lift.sets, same = s.every(function(x){ return x === s[0]; });
+  return same && typeof s[0] === "number" ? s.length+" x "+s[0] : s.join(", ");
+}
+function workoutLabel(w){
+  return String(w.program||"").replace(/\bPhase\s*/i,"P")+" W"+w.week+" D"+w.day+" "+w.title;
+}
+
+/* ---------- render ---------- */
+function itemLabel(it){
+  if(typeof it === "string") return it;
+  var lead = it.time != null ? fmtTime(it.time)+" " : it.reps != null ? it.reps+" " : "";
+  return lead + it.name;
+}
+function itemSub(it){
+  if(typeof it === "string") return "";
+  var parts = [];
+  if(it.note) parts.push(it.note);
+  if(it.alt) parts.push("Option: "+it.alt);
+  return parts.join(". ");
+}
+function sectionBadge(s){
+  var b = [];
+  if(s.rounds) b.push(s.rounds+"x");
+  if(s.goal) b.push(s.goal);
+  if(s.optional) b.push("Optional");
+  return b.join(" · ");
+}
+
+function renderSection(s){
+  var card = el("section","card");
+  var head = el("div","card-head");
+  head.appendChild(el("h2",null,s.name));
+  var badge = sectionBadge(s); if(badge) head.appendChild(el("span","badge",badge));
+  card.appendChild(head);
+  if(s.note) card.appendChild(el("p","note",s.note));
+  if(s.type === "strength"){
+    card.appendChild(el("p","note","Log each set. Add weight between sets until the last one is your top set. Use 3 to 5 sets."));
+    (s.lifts||[]).forEach(function(lift){ LIFTS.push(lift); card.appendChild(renderLift(lift)); });
+  } else {
+    (s.items||[]).forEach(function(it){
+      var line = el("div","line");
+      line.appendChild(el("b",null,itemLabel(it)));
+      var sub = itemSub(it); if(sub) line.appendChild(el("span",null,sub));
+      card.appendChild(line);
+    });
+  }
+  return card;
+}
+
+function renderLift(lift){
+  var box = el("div","ex");
+  var head = el("div","ex-title");
+  head.appendChild(el("b",null,lift.name));
+  head.appendChild(el("em",null,liftTag(lift)));
+  box.appendChild(head);
+  var sub = [];
+  if(lift.alt) sub.push("Option: "+lift.alt);
+  if(lift.note) sub.push(lift.note);
+  if(sub.length) box.appendChild(el("p","note",sub.join(". ")));
+  var rows = el("div"); rows.style.cssText = "display:flex;flex-direction:column;gap:10px";
+  box.appendChild(rows);
+
+  var btns = el("div","setbtns");
+  var add = el("button","mini","+ Add set"); add.type = "button";
+  var rem = el("button","mini","− Remove set"); rem.type = "button";
+  btns.appendChild(add); btns.appendChild(rem); box.appendChild(btns);
+
+  function draw(){
+    rows.textContent = "";
+    var n = setCount(lift);
+    for(var i=0;i<n;i++) rows.appendChild(renderSet(lift,i));
+    add.disabled = n >= MAX_SETS;
+    var last = state.sets[key(lift,n-1)];
+    rem.disabled = n <= MIN_SETS;
+    add.setAttribute("aria-label","Add a set to "+lift.name);
+    rem.setAttribute("aria-label","Remove last set from "+lift.name+(last && (last.w||last.r) ? " (it has data)" : ""));
+  }
+  add.onclick = function(){ state.count[lift.id] = Math.min(MAX_SETS, setCount(lift)+1); save(); draw(); prog(); };
+  var armed = false, armT;
+  rem.onclick = function(){
+    var n = setCount(lift), k = key(lift,n-1), last = state.sets[k];
+    if(last && (last.w || last.r || last.d) && !armed){
+      armed = true; rem.textContent = "Tap again to remove"; clearTimeout(armT);
+      armT = setTimeout(function(){ armed = false; rem.textContent = "− Remove set"; }, 3000); return;
+    }
+    armed = false; rem.textContent = "− Remove set";
+    delete state.sets[k];
+    state.count[lift.id] = Math.max(MIN_SETS, n-1); save(); draw(); prog();
+  };
+  draw();
+  return box;
+}
+
+function renderSet(lift, i){
+  var k = key(lift,i);
+  var row = el("div","set");
+  row.appendChild(el("div","n",String(i+1)));
+  row.appendChild(numField("Weight (lb)","decimal",k,"w",lift,i));
+  row.appendChild(numField("Reps","numeric",k,"r",lift,i));
+  var c = el("button","chk","✓"); c.type = "button";
+  c.setAttribute("aria-label","Mark set "+(i+1)+" of "+lift.name+" done");
+  c.setAttribute("aria-pressed", state.sets[k] && state.sets[k].d ? "true" : "false");
+  c.onclick = function(){
+    var cur = state.sets[k] || {}; cur.d = !cur.d; state.sets[k] = cur;
+    c.setAttribute("aria-pressed", cur.d ? "true" : "false"); save(); prog();
+  };
+  row.appendChild(c);
+  row.appendChild(el("div","tgt","Target: "+targetFor(lift,i)));
+  return row;
+}
+function numField(label, mode, k, f, lift, i){
+  var l = el("label","f"); l.appendChild(document.createTextNode(label));
+  var inp = document.createElement("input");
+  inp.type = "number"; inp.inputMode = mode; inp.step = "any"; inp.min = "0";
+  inp.enterKeyHint = "next";
+  inp.setAttribute("aria-label", label+", set "+(i+1)+", "+lift.name);
+  inp.value = (state.sets[k] && state.sets[k][f]) || "";
+  inp.oninput = function(){ var cur = state.sets[k] || {}; cur[f] = inp.value; state.sets[k] = cur; save(); prog(); };
+  l.appendChild(inp); return l;
+}
+
+function prog(){
+  var total = 0, done = 0;
+  LIFTS.forEach(function(lift){ for(var i=0;i<setCount(lift);i++){ total++; var r = state.sets[key(lift,i)]; if(r && (r.d || (r.w && r.r))) done++; } });
+  $("progress").textContent = done+" of "+total+" strength sets logged";
+}
+
+/* ---------- Google Sheets copy (columns: Date, Workout, Exercise, Set, Weight, Reps, Bodyweight, Notes) ---------- */
+function rows(){
+  var out = [], label = workoutLabel(W);
+  LIFTS.forEach(function(lift){ for(var i=0;i<setCount(lift);i++){
+    var r = state.sets[key(lift,i)]; if(!r || (!r.w && !r.r)) continue;
+    out.push([state.date, label, lift.name, i+1, r.w||"", r.r||"", state.bw||"", ""]);
+  } });
+  if(out.length) out[0][7] = clean(state.notes); // session notes once, on the first row only
+  return out.map(function(r){ return r.map(clean).join("\t"); }).join("\n");
+}
+$("copy").onclick = function(){
+  if(!W) return;
+  var txt = rows();
+  if(!txt){ toast("Log at least one set first"); return; }
+  var p = $("paste");
+  function fallback(){ p.hidden = false; p.textContent = txt; var rg = document.createRange(); rg.selectNodeContents(p);
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rg); p.scrollIntoView({block:"center"}); toast("Select and copy the text below"); }
+  try{ navigator.clipboard.writeText(txt).then(function(){ p.hidden = true; toast("Copied. Paste into the next empty row of your Sheet"); }, fallback); }
+  catch(e){ fallback(); }
+};
+
+var armed = false;
+$("reset").onclick = function(){
+  var b = this;
+  if(!armed){ armed = true; b.textContent = "Tap again to clear this log"; setTimeout(function(){ armed = false; b.textContent = "Start a fresh log"; }, 4000); return; }
+  state = {date:today(), bw:"", notes:"", sets:{}, count:{}}; save(); location.reload();
+};
+
+/* ---------- boot ---------- */
+function start(w){
+  W = w; KEY = "workoutlog-"+w.__id+"-v1"; load();
+  if(!state.date) state.date = today();
+  document.title = w.title+" · Workout Log";
+  $("eyebrow").textContent = [w.program, "Week "+w.week, "Day "+w.day].join(" · ");
+  $("title").textContent = w.title;
+  $("intro").textContent = w.intro || "";
+  var host = $("sections");
+  host.style.cssText = "display:flex;flex-direction:column;gap:16px";
+  (w.sections||[]).forEach(function(s){ host.appendChild(renderSection(s)); });
+  $("metaCard").hidden = false; $("endCard").hidden = false;
+  $("date").value = state.date; $("bw").value = state.bw; $("notes").value = state.notes;
+  $("date").oninput = function(){ state.date = this.value; save(); };
+  $("bw").oninput = function(){ state.bw = this.value; save(); };
+  $("notes").oninput = function(){ state.notes = this.value; save(); };
+  prog();
+}
+var id = (new URLSearchParams(location.search).get("w") || DEFAULT_WORKOUT).replace(/[^a-z0-9-]/gi,"");
+fetch("workouts/"+id+".json", {cache:"no-cache"})
+  .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(w){ w.__id = id; start(w); })
+  .catch(function(){
+    $("eyebrow").textContent = "Couldn't load workout";
+    $("title").textContent = "Workout not found";
+    $("intro").textContent = location.protocol === "file:"
+      ? "This page needs to be opened from a web address, not as a file on your computer."
+      : "Check your connection and reload. If it keeps happening, the workout file may be missing.";
+  });
+
+if("serviceWorker" in navigator && location.protocol !== "file:"){
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
+})();
+</script>
+</body>
+</html>

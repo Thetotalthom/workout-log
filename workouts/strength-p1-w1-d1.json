@@ -1,0 +1,26 @@
+{
+  "program": "Strength Phase 1",
+  "week": 1,
+  "day": 1,
+  "title": "Push Upper",
+  "intro": "Baseline week. Build over 3-5 sets to a 5-rep max (a weight you can do for 5 with good form but not 6). Spotter on bench. Keep exercise order the same when retesting. May use a 6-10RM if lighter.",
+  "sections": [
+    {"type": "circuit", "name": "Warm-Up", "rounds": 2, "items": [
+      {"reps": 10, "name": "Pass Throughs", "note": "Light stick"},
+      {"reps": 10, "name": "Around the World Circles"},
+      {"reps": 5, "name": "Incline Slow Lowering Pushups"},
+      {"reps": 10, "name": "Active Samson Stretch"}]},
+    {"type": "strength", "name": "Strength", "goal": "Build to 5RM", "lifts": [
+      {"id": "bench", "name": "Flat Barbell Bench Press", "sets": [5,5,5,5]},
+      {"id": "ohp", "name": "Barbell Overhead Press", "alt": "Dumbbell shoulder press", "sets": [5,5,5,5]},
+      {"id": "push-press", "name": "Barbell Push Press", "alt": "Dumbbell push press", "sets": [5,5,5,5]},
+      {"id": "dip", "name": "Hanging Tricep Dip", "alt": "Tricep dips (easier): 5,5,5,max", "sets": [5,5,"max"], "note": "Max = stop a rep before form breaks. Log any added weight."}]},
+    {"type": "circuit", "name": "Finisher", "rounds": 3, "optional": true, "items": [
+      {"time": 30, "name": "Jump Rope Single Unders", "alt": "Knee tap to calf raise, no jump"},
+      {"reps": 10, "name": "Wall Balls", "alt": "Modified wall ball"},
+      {"reps": 5, "name": "Pushups", "alt": "Incline pushup or incline hand release"}]},
+    {"type": "cooldown", "name": "Cool-Down", "items": ["Guided yoga flow"]}
+  ],
+  "equipment": ["barbell", "bench", "dip bar", "dumbbells", "elevated surface", "jump rope", "medicine ball", "stick"],
+  "source": "Paraphrased from Madeline Moves Strength Moves Part 1 PDF (in Lizzy's Physical Health project). Re-check against the PDF before publishing to others."
+}
