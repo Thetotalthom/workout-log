@@ -1,6 +1,6 @@
 # Workout Log (phone-ready version)
 
-A static site. Upload this whole folder to any free static host (GitHub Pages, Netlify, Cloudflare Pages).
+A static site, live at https://thetotalthom.github.io/workout-log/. Upload this whole folder to any free static host (GitHub Pages, Netlify, Cloudflare Pages).
 It will not work by double-clicking index.html, because the page loads its workout from a file and browsers block that for local files.
 
 ## Files
