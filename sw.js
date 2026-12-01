@@ -1,6 +1,6 @@
 // Offline support: keep a copy of the app and every workout so it works with no signal at the gym.
-const CACHE = "workoutlog-v3";
-const CORE = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-512.png", "workouts/index.json"];
+const CACHE = "workoutlog-v4";
+const CORE = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-512.png", "config.js", "sync.js", "workouts/index.json"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(async c => {
     await c.addAll(CORE);
@@ -17,6 +17,9 @@ self.addEventListener("activate", e => {
 // Network first, fall back to the saved copy.
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
+  const url = new URL(e.request.url);
+  // Only cache this site and its fonts. Never touch Google sign-in or Sheets traffic.
+  if (url.origin !== self.location.origin && !/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) return;
   e.respondWith(
     fetch(e.request).then(res => {
       if (res.ok || res.type === "opaque") { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }

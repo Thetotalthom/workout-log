@@ -201,9 +201,13 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 
     <div id="sheetCard" class="pad sec-gap-lg">
       <div class="violet">
-        <h3>Your log lives in your Google Sheet.</h3>
-        <div>Tap Copy to Sheets after a workout, then paste into the next empty row. Everything you type also saves on this phone as you go.</div>
-        <button class="btn" type="button" data-copy>Copy to Sheets</button>
+        <h3 id="syncTitle">Your log lives in your Google Sheet.</h3>
+        <div id="syncText">Tap Copy to Sheets after a workout, then paste into the next empty row. Everything you type also saves on this phone as you go.</div>
+        <button class="btn" type="button" id="syncBtn" data-copy>Copy to Sheets</button>
+        <div id="syncLinks" style="display:flex;gap:8px;flex-wrap:wrap" hidden>
+          <a class="pill label" id="syncOpen" target="_blank" rel="noopener" style="color:#000;background:#fff;border-color:#000">Open my Sheet</a>
+          <button class="pill label" id="syncOff" type="button" style="color:#fff;background:transparent;border-color:#fff">Disconnect</button>
+        </div>
       </div>
     </div>
   </main>
@@ -270,6 +274,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tick" viewBox="0 0 22 22"><path d="M4 11.5l4.5 4.5L18 6" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
+<script src="config.js"></script>
+<script src="sync.js"></script>
 <script>
 (function(){
 "use strict";
@@ -324,7 +330,9 @@ window.addEventListener("resize", fitAll);
 /* ---------- state (same storage key as before, so existing logs carry over) ---------- */
 var W, KEY, LIFTS = [];
 var state = {date:"", bw:"", notes:"", sets:{}, count:{}};
-function load(){ try{ var s = localStorage.getItem(KEY); if(s) state = Object.assign(state, JSON.parse(s)); }catch(e){} state.sets = state.sets || {}; state.count = state.count || {}; }
+function newSid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function load(){ try{ var s = localStorage.getItem(KEY); if(s) state = Object.assign(state, JSON.parse(s)); }catch(e){} state.sets = state.sets || {}; state.count = state.count || {};
+  if(!state.sid){ state.sid = newSid(); save(); } }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 function key(lift,i){ return lift.id+"-"+(i+1); }
 function minSets(lift){ return Math.min(MIN_SETS, lift.sets.length); }
@@ -447,25 +455,27 @@ function renderSet(lift, i){
   var k = key(lift,i), rec = state.sets[k] || {}, tgt = repTarget(lift,i);
   var row = el("div","set"+(rec.d ? " done" : ""));
   row.appendChild(el("div","num",String(i+1)));
-  row.appendChild(numField("Set "+(i+1)+" weight, "+lift.name,"decimal",k,"w","lb"));
-  row.appendChild(numField("Set "+(i+1)+" reps, "+lift.name+". Target "+targetText(tgt),"numeric",k,"r", tgt === "max" ? "max" : (tgt === "" || tgt == null) ? "reps" : String(tgt)));
+  row.appendChild(numField("Set "+(i+1)+" weight, "+lift.name,"decimal",k,"w","lb",lift,i));
+  row.appendChild(numField("Set "+(i+1)+" reps, "+lift.name+". Target "+targetText(tgt),"numeric",k,"r", tgt === "max" ? "max" : (tgt === "" || tgt == null) ? "reps" : String(tgt), lift, i));
   var c = el("button","chk"); c.type = "button"; c.appendChild(tick());
   c.setAttribute("aria-label","Set "+(i+1)+" done");
   c.setAttribute("aria-pressed", rec.d ? "true" : "false");
   c.onclick = function(){
     var r = state.sets[k] || {}; r.d = !r.d; state.sets[k] = r;
     c.setAttribute("aria-pressed", r.d ? "true" : "false"); row.classList.toggle("done", !!r.d); save(); prog();
+    if(r.d) queueSet(lift, i);
   };
   row.appendChild(c);
   if(tgt === "max" || (typeof tgt !== "number" && tgt !== "" && tgt != null)) row.appendChild(el("div","tgt muted","Target: "+targetText(tgt)));
   return row;
 }
-function numField(label, mode, k, f, ph){
+function numField(label, mode, k, f, ph, lift, i){
   var wrap = el("label"); wrap.appendChild(el("span","sr",label));
   var inp = document.createElement("input");
   inp.className = "inp"; inp.type = "number"; inp.inputMode = mode; inp.step = "any"; inp.min = "0"; inp.placeholder = ph; inp.enterKeyHint = "next";
   inp.value = (state.sets[k] && state.sets[k][f]) || "";
   inp.oninput = function(){ var r = state.sets[k] || {}; r[f] = inp.value; state.sets[k] = r; save(); prog(); };
+  inp.onchange = function(){ if(state.sets[k] && state.sets[k].d) queueSet(lift, i); };
   wrap.appendChild(inp); return wrap;
 }
 
@@ -491,7 +501,42 @@ function rows(){
   if(out.length) out[0][7] = clean(state.notes);
   return out.map(function(r){ return r.map(clean).join("\t"); }).join("\n");
 }
-function copy(){
+/* ---------- Google Sheets sync (see sync.js) ---------- */
+var SYNC = window.Sync && Sync.status().available ? Sync : null;
+function setId(suffix){ return W.__id+"/"+state.sid+"/"+suffix; }
+function queueSet(lift, i){
+  if(!SYNC) return;
+  var r = state.sets[key(lift,i)]; if(!r || (!r.w && !r.r)) return;
+  SYNC.queue({key: setId(key(lift,i)), row: [state.date, workoutLabel(W), lift.name, i+1, r.w||"", r.r||"", state.bw||"", "", setId(key(lift,i))]});
+}
+function queueNotes(){
+  if(!SYNC || !clean(state.notes)) return;
+  SYNC.queue({key: setId("notes"), row: [state.date, workoutLabel(W), "Session notes", "", "", "", state.bw||"", clean(state.notes), setId("notes")]});
+}
+function renderSync(st){
+  if(!SYNC) return;
+  var copyBtns = document.querySelectorAll("[data-copy]");
+  var label = st.connected ? (st.busy ? "Syncing…" : st.waiting ? "Sync "+st.waiting+" waiting" : "Synced ✓") : "Connect Google Sheets";
+  copyBtns.forEach(function(b){ b.textContent = b.id === "syncBtn" ? label : (st.connected ? "Sync to Sheet" : "Copy to Sheets"); });
+  $("syncTitle").textContent = st.connected ? "Saving to your Google Sheet." : "Save every set to Google Sheets.";
+  $("syncText").textContent = st.error ? st.error
+    : !st.connected ? "Sign in with Google once. The app makes a private Workout Log Sheet in your own Google Drive and adds each set when you tick it done."
+    : st.waiting && !st.signedIn ? st.waiting+(st.waiting === 1 ? " set is" : " sets are")+" saved on this phone. Tap Sync to sign in to Google again and send them."
+    : st.waiting ? st.waiting+(st.waiting === 1 ? " set is" : " sets are")+" waiting on this phone and will send when you're back online."
+    : "Every set you tick done is sent to your Sheet. If you lose signal, sets wait on this phone and send later.";
+  $("syncLinks").hidden = !st.connected;
+  var url = SYNC.sheetUrl(); if(url) $("syncOpen").href = url; $("syncOpen").hidden = !url;
+}
+function syncNow(){
+  SYNC.syncNow().then(function(st){ if(st && !st.error) toast(st.waiting ? "Some sets are still waiting" : "Saved to your Google Sheet"); },
+    function(e){ toast(e.message || "Couldn't reach Google"); });
+}
+if(SYNC){
+  SYNC.onChange(renderSync);
+  $("syncOff").onclick = function(){ SYNC.disconnect(); toast("Disconnected. Your Sheet is still in your Google Drive."); };
+}
+function copy(ev){
+  if(SYNC && (SYNC.status().connected || (ev && ev.currentTarget && ev.currentTarget.id === "syncBtn"))){ if(!W) return; queueAll(); return syncNow(); }
   if(!W) return;
   var txt = rows();
   if(!txt){ toast("Log at least one set first"); return; }
@@ -500,6 +545,10 @@ function copy(){
   try{ navigator.clipboard.writeText(txt).then(function(){ toast("Copied. Paste into the next empty row of your Sheet"); }, fallback); }
   catch(e){ fallback(); }
 }
+function queueAll(){
+  LIFTS.forEach(function(l){ for(var i=0;i<setCount(l);i++){ var r = state.sets[key(l,i)]; if(r && r.d) queueSet(l,i); } });
+  queueNotes();
+}
 document.querySelectorAll("[data-copy]").forEach(function(b){ b.onclick = copy; });
 $("sheetClose").onclick = function(){ $("sheet").hidden = true; };
 
@@ -507,7 +556,7 @@ var armed = false;
 $("reset").onclick = function(){
   var b = this;
   if(!armed){ armed = true; b.textContent = "Tap again to clear this log"; setTimeout(function(){ armed = false; b.textContent = "Start a fresh log"; }, 4000); return; }
-  state = {date:today(), bw:"", notes:"", sets:{}, count:{}}; save(); location.hash = "#/"; location.reload();
+  state = {date:today(), bw:"", notes:"", sets:{}, count:{}, sid:newSid()}; save(); location.hash = "#/"; location.reload();
 };
 
 /* ---------- routing ---------- */
@@ -583,6 +632,7 @@ function start(w){
   $("date").oninput = function(){ state.date = this.value; save(); };
   $("bw").oninput = function(){ state.bw = this.value; save(); };
   $("notes").oninput = function(){ state.notes = this.value; save(); };
+  $("notes").onchange = queueNotes;
   route();
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
 }
