@@ -1,5 +1,5 @@
 // Offline support: serve saved copies when the gym has no signal, refresh them when online.
-const CACHE = "workoutlog-v1";
+const CACHE = "workoutlog-v2";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-512.png",
   "workouts/strength-p1-w1-d1.json"];
 self.addEventListener("install", e => {
