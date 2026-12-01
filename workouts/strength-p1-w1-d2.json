@@ -1,0 +1,127 @@
+{
+ "program": "Strength Phase 1",
+ "week": 1,
+ "day": 2,
+ "title": "Pull Lower",
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Warm-Up",
+   "items": [
+    {
+     "name": "Knuckle Drags",
+     "reps": 10
+    },
+    {
+     "name": "Soldier Kicks",
+     "reps": 10
+    },
+    {
+     "name": "Barbell RDL",
+     "reps": 10
+    },
+    {
+     "name": "Empty Bar Hang Clean",
+     "reps": 10
+    }
+   ],
+   "rounds": 3
+  },
+  {
+   "type": "strength",
+   "name": "Strength",
+   "lifts": [
+    {
+     "id": "traditional-barbell-deadlift",
+     "name": "Traditional Barbell Deadlift",
+     "sets": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "note": "Build to your 5-rep max"
+    },
+    {
+     "id": "barbell-power-clean",
+     "name": "Barbell Power Clean",
+     "sets": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "alt": "Single Arm DB Clean (Dumbbells)",
+     "note": "Build to your 5-rep max"
+    },
+    {
+     "id": "barbell-hip-thrust",
+     "name": "Barbell Hip Thrust",
+     "sets": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "note": "Build to your 5-rep max"
+    }
+   ]
+  },
+  {
+   "type": "circuit",
+   "name": "Finisher",
+   "items": [
+    {
+     "name": "Swiss Ball Hamstring Curls",
+     "reps": 8,
+     "alt": "Hamstring Walk Out (Equipment); Laying Hamstring Curl (Equipment); Banded Donkey Kick (Glute Extension) (Easier)"
+    },
+    {
+     "name": "Swiss Ball Roll Ins",
+     "reps": 10,
+     "alt": "Decline Knee to Elbow Plank (Equipment); Decline Opposite Shoulder Taps (Core/Easy); Opposite Shoulder Taps (Core/Easier); Incline Shoulder Tap (Core/Easiest)"
+    },
+    {
+     "name": "Over and Back Side Plank Tap",
+     "reps": 6,
+     "note": "Each side",
+     "alt": "Side Plank Hip Drop"
+    }
+   ],
+   "rounds": 3,
+   "optional": true
+  },
+  {
+   "type": "circuit",
+   "name": "Cool-Down",
+   "items": [
+    {
+     "name": "Standing Hamstring Stretch",
+     "time": 30,
+     "note": "Each side",
+     "alt": "Lying Hamstring Stretch (Supine)"
+    },
+    {
+     "name": "Double Knee to Chest",
+     "time": 30,
+     "alt": "Hip Hinge to Deep Squat to Stand (Standing)"
+    },
+    {
+     "name": "Pretzel Piriformis Stretch",
+     "time": 30,
+     "note": "Each side",
+     "alt": "Hooklying Piriformis Stretch (Easier)"
+    }
+   ],
+   "rounds": 2,
+   "cool": true
+  }
+ ],
+ "intro": "Baseline week. Build over 3 to 5 sets to a 5-rep max: a weight you can lift 5 times with good form, but not 6. Use a spotter, and keep the exercise order the same when you retest.",
+ "equipment": [
+  "barbell",
+  "bench",
+  "stability ball"
+ ],
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}

@@ -1,0 +1,77 @@
+{
+ "program": "Strength Phase 1",
+ "week": 7,
+ "day": 6,
+ "title": "Accessory",
+ "optional": true,
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Warm-Up",
+   "items": [
+    {
+     "name": "Cardio Warm Up",
+     "time": 300
+    }
+   ]
+  },
+  {
+   "type": "circuit",
+   "name": "Circuit",
+   "items": [
+    {
+     "name": "Plank Up Downs",
+     "reps": 20,
+     "alt": "Kneeling Plank Up Downs (Pregnancy)"
+    },
+    {
+     "name": "Banded Bentover Y Raise",
+     "reps": 10
+    },
+    {
+     "name": "Shoulder Pallof Series Flexion",
+     "reps": 12,
+     "note": "Each side"
+    },
+    {
+     "name": "Banded Squat",
+     "reps": 10
+    }
+   ],
+   "rounds": 3
+  },
+  {
+   "type": "circuit",
+   "name": "Cool-Down",
+   "items": [
+    {
+     "name": "Box Soleus Stretch",
+     "time": 30,
+     "note": "Each side"
+    },
+    {
+     "name": "Kneeling Hip Flexor Stretch",
+     "time": 30,
+     "note": "Each side"
+    },
+    {
+     "name": "Child's Pose",
+     "time": 30
+    },
+    {
+     "name": "Standing Hamstring Stretch",
+     "time": 30,
+     "note": "Each side"
+    }
+   ],
+   "rounds": 3,
+   "cool": true
+  }
+ ],
+ "equipment": [
+  "elevated surface",
+  "long resistance band",
+  "mini loop band"
+ ],
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}

@@ -1,0 +1,145 @@
+{
+ "program": "Strength Phase 1",
+ "week": 9,
+ "day": 2,
+ "title": "Pull Lower",
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Warm-Up",
+   "items": [
+    {
+     "name": "Knuckle Drags",
+     "reps": 10
+    },
+    {
+     "name": "Soldier Kicks",
+     "reps": 10
+    },
+    {
+     "name": "Barbell RDL",
+     "reps": 10
+    },
+    {
+     "name": "Empty Bar Hang Clean",
+     "reps": 10
+    }
+   ],
+   "rounds": 3
+  },
+  {
+   "type": "strength",
+   "name": "Strength",
+   "lifts": [
+    {
+     "id": "sumo-stance-deadlift",
+     "name": "Sumo Stance Deadlift",
+     "sets": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "alt": "Modified Traditional Barbell Deadlift (Back Friendly)",
+     "note": "RPE 10, aim for 4–8 reps"
+    },
+    {
+     "id": "single-leg-hip-thrust-3-second-isometric",
+     "name": "Single Leg Hip Thrust + 3 Second Isometric",
+     "sets": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "alt": "Weighted Hip Thrust (Back on Bench) (Easier)",
+     "note": "RPE 8–9, aim for 4–8 reps. Each side"
+    },
+    {
+     "id": "barbell-hang-clean",
+     "name": "Barbell Hang Clean",
+     "sets": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "alt": "Modified Barbell Power Clean (Back Friendly); Double Dumbbell Hang Clean (Dumbbells)",
+     "note": "RPE 9, aim for 4–8 reps"
+    }
+   ]
+  },
+  {
+   "type": "circuit",
+   "name": "For Time 1",
+   "items": [
+    {
+     "name": "Kettlebell Swing",
+     "reps": 40
+    },
+    {
+     "name": "Single Arm Alternating DB Clean",
+     "reps": 40
+    },
+    {
+     "name": "Burpee",
+     "reps": 5,
+     "alt": "Incline Burpee to Calf Raise (Easier)"
+    }
+   ],
+   "note": "Finish every round as fast as you can while keeping good form. Put your time in session notes."
+  },
+  {
+   "type": "circuit",
+   "name": "Rest",
+   "items": [
+    {
+     "name": "Rest",
+     "time": 240
+    }
+   ]
+  },
+  {
+   "type": "circuit",
+   "name": "For Time 2",
+   "items": [
+    {
+     "name": "Knees to Chest",
+     "reps": 30,
+     "alt": "Knees to Chest Mod (Easier)"
+    },
+    {
+     "name": "Russian Twist",
+     "reps": 30,
+     "alt": "Hooklying Russian Twist (Easier)"
+    },
+    {
+     "name": "Snap Jump",
+     "reps": 5,
+     "alt": "Mini Squat to Calf Raise (Low Impact)"
+    }
+   ],
+   "note": "Finish every round as fast as you can while keeping good form. Put your time in session notes."
+  },
+  {
+   "type": "circuit",
+   "name": "Cool-Down",
+   "items": [
+    {
+     "name": "Guided yoga flow"
+    }
+   ],
+   "cool": true
+  }
+ ],
+ "equipment": [
+  "barbell",
+  "dumbbells",
+  "kettlebells",
+  "medicine ball"
+ ],
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}

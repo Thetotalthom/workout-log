@@ -1,0 +1,101 @@
+{
+ "program": "Strength Phase 1",
+ "week": 7,
+ "day": 3,
+ "title": "MetCon",
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Warm-Up",
+   "items": [
+    {
+     "name": "Dumbbell Good Morning",
+     "reps": 10
+    },
+    {
+     "name": "Air Squat",
+     "reps": 10
+    },
+    {
+     "name": "High Knees",
+     "reps": 30
+    },
+    {
+     "name": "Around the World Circle",
+     "reps": 10
+    },
+    {
+     "name": "Jumping Jacks",
+     "reps": 15
+    },
+    {
+     "name": "Wall Balls",
+     "time": 60,
+     "alt": "Modified Wall Ball (Knee Friendly)"
+    }
+   ],
+   "rounds": 3
+  },
+  {
+   "type": "circuit",
+   "name": "EMOM",
+   "items": [
+    {
+     "name": "Deadlift High Pull",
+     "time": 60,
+     "alt": "Low Pull (Shoulder)"
+    },
+    {
+     "name": "Box Jump",
+     "time": 60,
+     "alt": "Alternating Step Ups (Low Impact)"
+    },
+    {
+     "name": "Barbell Push Press",
+     "time": 60,
+     "alt": "Modified Barbell Push Press (Shoulder); Dumbbell Push Press (Dumbbells)"
+    },
+    {
+     "name": "Medium Intensity Steady State Cardio",
+     "time": 60
+    },
+    {
+     "name": "Rest",
+     "time": 60
+    }
+   ],
+   "badge": "4 rounds",
+   "note": "Start each move at the top of a new minute. Whatever is left of the minute is rest."
+  },
+  {
+   "type": "circuit",
+   "name": "Cool-Down",
+   "items": [
+    {
+     "name": "Breathing in Quadruped",
+     "time": 30,
+     "alt": "Breathing in Supine (Knee Friendly)"
+    },
+    {
+     "name": "Kneeling Cat Cow",
+     "time": 30,
+     "alt": "Standing Cat Cow (Knee Friendly)"
+    },
+    {
+     "name": "Mid Back Stretch",
+     "time": 30,
+     "alt": "Double Pendulum Stretch (Dumbbells)"
+    }
+   ],
+   "rounds": 2,
+   "cool": true
+  }
+ ],
+ "equipment": [
+  "barbell",
+  "dumbbells",
+  "elevated surface",
+  "medicine ball"
+ ],
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}

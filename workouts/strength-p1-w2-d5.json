@@ -1,0 +1,136 @@
+{
+ "program": "Strength Phase 1",
+ "week": 2,
+ "day": 5,
+ "title": "Push Lower",
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Warm-Up",
+   "items": [
+    {
+     "name": "Mini Squat to Calf Raise",
+     "reps": 5
+    },
+    {
+     "name": "Mini Bodyweight Alternating Lunge",
+     "reps": 20
+    },
+    {
+     "name": "Active Samson Stretch",
+     "reps": 10
+    },
+    {
+     "name": "Elbow Rotations",
+     "reps": 10
+    }
+   ],
+   "rounds": 3
+  },
+  {
+   "type": "strength",
+   "name": "Strength",
+   "lifts": [
+    {
+     "id": "barbell-back-squat",
+     "name": "Barbell Back Squat",
+     "sets": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "alt": "Modified Barbell Back Squat (Knee Friendly)",
+     "note": "RPE 7–8, aim for 5–8 reps"
+    },
+    {
+     "id": "bulgarian-split-squat",
+     "name": "Bulgarian Split Squat",
+     "sets": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "alt": "Reduced Depth Bulgarian Split Squat (Knee Friendly)",
+     "note": "RPE 7–8, aim for 6–8 reps. Each side"
+    },
+    {
+     "id": "single-leg-weighted-step-up",
+     "name": "Single Leg Weighted Step-Up",
+     "sets": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "note": "RPE 7–8, aim for 6–8 reps. Each side"
+    },
+    {
+     "id": "barbell-calf-raise",
+     "name": "Barbell Calf Raise",
+     "sets": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "note": "RPE 7–8, aim for 6–8 reps"
+    }
+   ]
+  },
+  {
+   "type": "circuit",
+   "name": "For Time",
+   "items": [
+    {
+     "name": "Alternating Reverse Lunges",
+     "reps": 40
+    },
+    {
+     "name": "Snap Jump",
+     "reps": 10,
+     "alt": "Mini Squat to Calf Raise (Low Impact)"
+    },
+    {
+     "name": "Barbell Cluster",
+     "reps": 5,
+     "alt": "Barbell Power Clean (Shoulder)"
+    }
+   ],
+   "rounds": 3,
+   "note": "Finish every round as fast as you can while keeping good form. Put your time in session notes."
+  },
+  {
+   "type": "circuit",
+   "name": "Cool-Down",
+   "items": [
+    {
+     "name": "Lying Quad Stretch",
+     "time": 30,
+     "note": "Each side",
+     "alt": "Standing Quad Stretch (Knee Friendly)"
+    },
+    {
+     "name": "Standing Soleus Stretch",
+     "time": 30,
+     "note": "Each side",
+     "alt": "Wall Gastroc Stretch (Easier)"
+    },
+    {
+     "name": "Child's Pose",
+     "time": 30,
+     "alt": "Child's Pose Modification (Core Friendly)"
+    }
+   ],
+   "rounds": 2,
+   "cool": true
+  }
+ ],
+ "equipment": [
+  "barbell",
+  "dumbbells",
+  "elevated surface"
+ ],
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}

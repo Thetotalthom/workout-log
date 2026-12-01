@@ -1,0 +1,339 @@
+{
+ "program": "Strength Phase 1",
+ "workouts": [
+  {
+   "id": "strength-p1-w1-d1",
+   "week": 1,
+   "day": 1,
+   "title": "Push Upper"
+  },
+  {
+   "id": "strength-p1-w1-d2",
+   "week": 1,
+   "day": 2,
+   "title": "Pull Lower"
+  },
+  {
+   "id": "strength-p1-w1-d3",
+   "week": 1,
+   "day": 3,
+   "title": "Pull Upper"
+  },
+  {
+   "id": "strength-p1-w1-d4",
+   "week": 1,
+   "day": 4,
+   "title": "Push Lower"
+  },
+  {
+   "id": "strength-p1-w1-d5",
+   "week": 1,
+   "day": 5,
+   "title": "Rest Day",
+   "rest": true
+  },
+  {
+   "id": "strength-p1-w1-d6",
+   "week": 1,
+   "day": 6,
+   "title": "Rest Day",
+   "rest": true
+  },
+  {
+   "id": "strength-p1-w2-d1",
+   "week": 2,
+   "day": 1,
+   "title": "Push Upper"
+  },
+  {
+   "id": "strength-p1-w2-d2",
+   "week": 2,
+   "day": 2,
+   "title": "Pull Lower"
+  },
+  {
+   "id": "strength-p1-w2-d3",
+   "week": 2,
+   "day": 3,
+   "title": "MetCon"
+  },
+  {
+   "id": "strength-p1-w2-d4",
+   "week": 2,
+   "day": 4,
+   "title": "Pull Upper"
+  },
+  {
+   "id": "strength-p1-w2-d5",
+   "week": 2,
+   "day": 5,
+   "title": "Push Lower"
+  },
+  {
+   "id": "strength-p1-w2-d6",
+   "week": 2,
+   "day": 6,
+   "title": "Accessory",
+   "optional": true
+  },
+  {
+   "id": "strength-p1-w3-d1",
+   "week": 3,
+   "day": 1,
+   "title": "Push Upper"
+  },
+  {
+   "id": "strength-p1-w3-d2",
+   "week": 3,
+   "day": 2,
+   "title": "Pull Lower"
+  },
+  {
+   "id": "strength-p1-w3-d3",
+   "week": 3,
+   "day": 3,
+   "title": "MetCon"
+  },
+  {
+   "id": "strength-p1-w3-d4",
+   "week": 3,
+   "day": 4,
+   "title": "Pull Upper"
+  },
+  {
+   "id": "strength-p1-w3-d5",
+   "week": 3,
+   "day": 5,
+   "title": "Push Lower"
+  },
+  {
+   "id": "strength-p1-w3-d6",
+   "week": 3,
+   "day": 6,
+   "title": "Accessory",
+   "optional": true
+  },
+  {
+   "id": "strength-p1-w4-d1",
+   "week": 4,
+   "day": 1,
+   "title": "Push Upper"
+  },
+  {
+   "id": "strength-p1-w4-d2",
+   "week": 4,
+   "day": 2,
+   "title": "Pull Lower"
+  },
+  {
+   "id": "strength-p1-w4-d3",
+   "week": 4,
+   "day": 3,
+   "title": "MetCon"
+  },
+  {
+   "id": "strength-p1-w4-d4",
+   "week": 4,
+   "day": 4,
+   "title": "Pull Upper"
+  },
+  {
+   "id": "strength-p1-w4-d5",
+   "week": 4,
+   "day": 5,
+   "title": "Push Lower"
+  },
+  {
+   "id": "strength-p1-w4-d6",
+   "week": 4,
+   "day": 6,
+   "title": "Accessory",
+   "optional": true
+  },
+  {
+   "id": "strength-p1-w5-d1",
+   "week": 5,
+   "day": 1,
+   "title": "Push Upper"
+  },
+  {
+   "id": "strength-p1-w5-d2",
+   "week": 5,
+   "day": 2,
+   "title": "Pull Lower"
+  },
+  {
+   "id": "strength-p1-w5-d3",
+   "week": 5,
+   "day": 3,
+   "title": "MetCon"
+  },
+  {
+   "id": "strength-p1-w5-d4",
+   "week": 5,
+   "day": 4,
+   "title": "Pull Upper"
+  },
+  {
+   "id": "strength-p1-w5-d5",
+   "week": 5,
+   "day": 5,
+   "title": "Push Lower"
+  },
+  {
+   "id": "strength-p1-w5-d6",
+   "week": 5,
+   "day": 6,
+   "title": "Accessory",
+   "optional": true
+  },
+  {
+   "id": "strength-p1-w6-d1",
+   "week": 6,
+   "day": 1,
+   "title": "Push Upper"
+  },
+  {
+   "id": "strength-p1-w6-d2",
+   "week": 6,
+   "day": 2,
+   "title": "Pull Lower"
+  },
+  {
+   "id": "strength-p1-w6-d3",
+   "week": 6,
+   "day": 3,
+   "title": "MetCon"
+  },
+  {
+   "id": "strength-p1-w6-d4",
+   "week": 6,
+   "day": 4,
+   "title": "Pull Upper"
+  },
+  {
+   "id": "strength-p1-w6-d5",
+   "week": 6,
+   "day": 5,
+   "title": "Push Lower"
+  },
+  {
+   "id": "strength-p1-w6-d6",
+   "week": 6,
+   "day": 6,
+   "title": "Accessory",
+   "optional": true
+  },
+  {
+   "id": "strength-p1-w7-d1",
+   "week": 7,
+   "day": 1,
+   "title": "Push Upper"
+  },
+  {
+   "id": "strength-p1-w7-d2",
+   "week": 7,
+   "day": 2,
+   "title": "Pull Lower"
+  },
+  {
+   "id": "strength-p1-w7-d3",
+   "week": 7,
+   "day": 3,
+   "title": "MetCon"
+  },
+  {
+   "id": "strength-p1-w7-d4",
+   "week": 7,
+   "day": 4,
+   "title": "Pull Upper"
+  },
+  {
+   "id": "strength-p1-w7-d5",
+   "week": 7,
+   "day": 5,
+   "title": "Push Lower"
+  },
+  {
+   "id": "strength-p1-w7-d6",
+   "week": 7,
+   "day": 6,
+   "title": "Accessory",
+   "optional": true
+  },
+  {
+   "id": "strength-p1-w8-d1",
+   "week": 8,
+   "day": 1,
+   "title": "Push Upper"
+  },
+  {
+   "id": "strength-p1-w8-d2",
+   "week": 8,
+   "day": 2,
+   "title": "Pull Lower"
+  },
+  {
+   "id": "strength-p1-w8-d3",
+   "week": 8,
+   "day": 3,
+   "title": "MetCon"
+  },
+  {
+   "id": "strength-p1-w8-d4",
+   "week": 8,
+   "day": 4,
+   "title": "Pull Upper"
+  },
+  {
+   "id": "strength-p1-w8-d5",
+   "week": 8,
+   "day": 5,
+   "title": "Push Lower"
+  },
+  {
+   "id": "strength-p1-w8-d6",
+   "week": 8,
+   "day": 6,
+   "title": "Accessory",
+   "optional": true
+  },
+  {
+   "id": "strength-p1-w9-d1",
+   "week": 9,
+   "day": 1,
+   "title": "Push Upper"
+  },
+  {
+   "id": "strength-p1-w9-d2",
+   "week": 9,
+   "day": 2,
+   "title": "Pull Lower"
+  },
+  {
+   "id": "strength-p1-w9-d3",
+   "week": 9,
+   "day": 3,
+   "title": "MetCon"
+  },
+  {
+   "id": "strength-p1-w9-d4",
+   "week": 9,
+   "day": 4,
+   "title": "Pull Upper"
+  },
+  {
+   "id": "strength-p1-w9-d5",
+   "week": 9,
+   "day": 5,
+   "title": "Push Lower"
+  },
+  {
+   "id": "strength-p1-w9-d6",
+   "week": 9,
+   "day": 6,
+   "title": "Accessory",
+   "optional": true
+  }
+ ]
+}

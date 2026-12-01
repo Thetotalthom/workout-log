@@ -1,0 +1,140 @@
+{
+ "program": "Strength Phase 1",
+ "week": 2,
+ "day": 4,
+ "title": "Pull Upper",
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Warm-Up",
+   "items": [
+    {
+     "name": "Elbow Rotations",
+     "reps": 10
+    },
+    {
+     "name": "Mid Back Rotations",
+     "reps": 10
+    },
+    {
+     "name": "Empty Bar Hang Clean",
+     "reps": 10
+    },
+    {
+     "name": "Dead Hang",
+     "time": 5,
+     "note": "Build up: 5 sec, 10 sec, 15 sec"
+    }
+   ],
+   "rounds": 3
+  },
+  {
+   "type": "strength",
+   "name": "Strength",
+   "lifts": [
+    {
+     "id": "pull-up-supinated",
+     "name": "Pull-Up (Supinated)",
+     "sets": [
+      "max",
+      "max",
+      "max",
+      "max"
+     ],
+     "alt": "Pullups (Pronated + Banded) (Easier)",
+     "note": "About 75% of your max reps"
+    },
+    {
+     "id": "seated-neutral-grip-cable-row",
+     "name": "Seated Neutral Grip Cable Row",
+     "sets": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "alt": "Dumbbell Bentover Row (Dumbbell)",
+     "note": "RPE 7–8, aim for 6–8 reps"
+    },
+    {
+     "id": "kneeling-facepull",
+     "name": "Kneeling Facepull",
+     "sets": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "alt": "Kneeling Facepull (banded) (Bands)",
+     "note": "RPE 7–8, aim for 6–8 reps"
+    },
+    {
+     "id": "bicep-curl",
+     "name": "Bicep Curl",
+     "sets": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "alt": "Bicep Curl Pulses (Shoulder)",
+     "note": "RPE 7–8, aim for 6–8 reps"
+    },
+    {
+     "id": "shoulder-shrugs",
+     "name": "Shoulder Shrugs",
+     "sets": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "note": "RPE 7–8, aim for 6–8 reps"
+    }
+   ]
+  },
+  {
+   "type": "circuit",
+   "name": "EMOM",
+   "items": [
+    {
+     "name": "Barbell Hang Clean",
+     "reps": 8,
+     "alt": "Dumbbell Upright Row (Dumbbells)"
+    },
+    {
+     "name": "Air Squat",
+     "reps": 15,
+     "alt": "Modified Air Squat"
+    }
+   ],
+   "badge": "5 rounds",
+   "note": "Start each move at the top of a new minute. Whatever is left of the minute is rest."
+  },
+  {
+   "type": "circuit",
+   "name": "Cool-Down",
+   "items": [
+    {
+     "name": "Mid Back Stretch",
+     "time": 30
+    },
+    {
+     "name": "Box Soleus Stretch",
+     "time": 30
+    }
+   ],
+   "rounds": 3,
+   "cool": true
+  }
+ ],
+ "equipment": [
+  "barbell",
+  "cable machine",
+  "dumbbells",
+  "elevated surface",
+  "pull up bar",
+  "stick"
+ ],
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}

@@ -1,0 +1,123 @@
+{
+ "program": "Strength Phase 1",
+ "week": 5,
+ "day": 4,
+ "title": "Pull Upper",
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Warm-Up",
+   "items": [
+    {
+     "name": "Elbow Rotations",
+     "reps": 10
+    },
+    {
+     "name": "Mid Back Rotations",
+     "reps": 10
+    },
+    {
+     "name": "Empty Bar Hang Clean",
+     "reps": 10
+    },
+    {
+     "name": "Dead Hang",
+     "time": 5,
+     "note": "Build up: 5 sec, 10 sec, 15 sec"
+    }
+   ],
+   "rounds": 3
+  },
+  {
+   "type": "strength",
+   "name": "Strength",
+   "lifts": [
+    {
+     "id": "pull-up-pronated",
+     "name": "Pull-Up (Pronated)",
+     "sets": [
+      "max",
+      "max",
+      "max"
+     ],
+     "alt": "Pullups (Pronated + Banded) (Easier)"
+    },
+    {
+     "id": "dumbbell-bentover-row",
+     "name": "Dumbbell Bentover Row",
+     "sets": [
+      5,
+      5,
+      5
+     ],
+     "note": "RPE 9, aim for 6–9 reps"
+    },
+    {
+     "id": "single-arm-cable-lat-pulldown",
+     "name": "Single Arm Cable Lat Pulldown",
+     "sets": [
+      6,
+      6,
+      6
+     ],
+     "note": "RPE 9, aim for 6–9 reps. Each side"
+    },
+    {
+     "id": "prone-y-raise",
+     "name": "Prone Y Raise",
+     "sets": [
+      6,
+      6,
+      6
+     ],
+     "alt": "Standing Banded T's (Bands)",
+     "note": "RPE 9, aim for 6–9 reps"
+    }
+   ]
+  },
+  {
+   "type": "circuit",
+   "name": "For Time",
+   "items": [
+    {
+     "name": "Farmer's Carry",
+     "alt": "Dead Hang (Advanced)"
+    },
+    {
+     "name": "Bicep Curl",
+     "reps": 10,
+     "alt": "Bicep Curl Pulses (Shoulder)"
+    },
+    {
+     "name": "Reverse Crunch Arms Anchored",
+     "reps": 10,
+     "alt": "Dead Bug Bent Knee (Easier)"
+    },
+    {
+     "name": "Bentover Rear Delt Fly",
+     "reps": 10
+    }
+   ],
+   "rounds": 5,
+   "note": "Finish every round as fast as you can while keeping good form. Put your time in session notes."
+  },
+  {
+   "type": "circuit",
+   "name": "Cool-Down",
+   "items": [
+    {
+     "name": "Guided yoga flow"
+    }
+   ],
+   "cool": true
+  }
+ ],
+ "equipment": [
+  "barbell",
+  "cable machine",
+  "dumbbells",
+  "pull up bar",
+  "stick"
+ ],
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}

@@ -1,0 +1,22 @@
+{
+ "program": "Strength Phase 1",
+ "week": 1,
+ "day": 5,
+ "title": "Rest Day",
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Easy Cardio",
+   "items": [
+    {
+     "name": "LISS Cardio"
+    }
+   ],
+   "optional": true,
+   "note": "Low-intensity, steady cardio. You should be able to hold a conversation."
+  }
+ ],
+ "rest": true,
+ "intro": "Rest day. Recover, walk, stretch, sleep well. Easy cardio is optional.",
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}

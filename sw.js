@@ -1,15 +1,20 @@
-// Offline support: serve saved copies when the gym has no signal, refresh them when online.
-const CACHE = "workoutlog-v2";
-const CORE = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-512.png",
-  "workouts/strength-p1-w1-d1.json"];
+// Offline support: keep a copy of the app and every workout so it works with no signal at the gym.
+const CACHE = "workoutlog-v3";
+const CORE = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-512.png", "workouts/index.json"];
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(async c => {
+    await c.addAll(CORE);
+    try {
+      const ix = await (await fetch("workouts/index.json")).json();
+      await c.addAll(ix.workouts.map(w => "workouts/" + w.id + ".json"));
+    } catch (err) {}
+  }).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
-// Network first, fall back to cache. Keeps content fresh but works offline.
+// Network first, fall back to the saved copy.
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   e.respondWith(

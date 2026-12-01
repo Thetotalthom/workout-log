@@ -124,6 +124,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 /* up next */
 .next{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px;width:100%;text-align:left;min-height:52px}
 .next b{font-size:16px;font-weight:700}
+.next .label{white-space:nowrap}
 
 /* actions */
 .actions{display:flex;gap:8px}
@@ -144,6 +145,13 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .sheet pre{margin:0;font-size:12px;font-family:ui-monospace,monospace;white-space:pre;overflow:auto;max-height:40vh;background:var(--mist);border-radius:16px;padding:12px;
   -webkit-user-select:text;user-select:text}
 .sec-gap{margin-top:16px}
+.wk{display:flex;flex-direction:column;gap:6px}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dayb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:8px 12px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);text-align:left}
+.dayb b{font-size:13px;font-weight:700}
+.dayb span{font-size:12px;line-height:1.2}
+.dayb.rest{background:var(--gray)}
+.dayb[aria-current=true]{background:var(--mint);color:#000;border-color:#000}
 .sec-gap-lg{margin-top:20px}
 </style>
 </head>
@@ -156,8 +164,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
     <div class="pad topbar">
       <span class="pill round" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 13h20M6 8v10M20 8v10M9.5 5v16M16.5 5v16"/></svg></span>
       <div class="grp">
-        <span class="pill label" id="phasePill"></span>
-        <span class="pill label" id="dayPill"></span>
+        <button class="pill label" id="dayPill" type="button" aria-haspopup="dialog">Week 1 · Day 1 ▾</button>
         <button class="pill label" id="theme" type="button" aria-label="Color theme">Auto</button>
       </div>
     </div>
@@ -174,7 +181,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 
     <div class="pad stack sec-gap" id="sections"></div>
 
-    <div class="pad sec-gap">
+    <div id="metaCard" class="pad sec-gap">
       <div class="card meta">
         <label class="field"><span class="label">Date</span><input class="inp" id="date" type="date"></label>
         <label class="field"><span class="label">Bodyweight lb</span><input class="inp" id="bw" type="number" inputmode="decimal" step="any" placeholder="optional"></label>
@@ -182,17 +189,17 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
       </div>
     </div>
 
-    <div class="pad actions sec-gap">
+    <div id="startRow" class="pad actions sec-gap">
       <a class="btn primary" id="start" href="#/lift/1">Start workout</a>
       <button class="btn ghost" type="button" data-copy>Copy to Sheets</button>
     </div>
 
-    <div class="pad sec-gap-lg stack">
+    <div id="endCard" class="pad sec-gap-lg stack">
       <label class="field"><span class="label">Session notes</span><textarea class="inp" id="notes" placeholder="How did it feel? Anything to change next time?"></textarea></label>
       <button class="btn ghost wide" id="reset" type="button">Start a fresh log</button>
     </div>
 
-    <div class="pad sec-gap-lg">
+    <div id="sheetCard" class="pad sec-gap-lg">
       <div class="violet">
         <h3>Your log lives in your Google Sheet.</h3>
         <div>Tap Copy to Sheets after a workout, then paste into the next empty row. Everything you type also saves on this phone as you go.</div>
@@ -227,7 +234,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
         <button class="pill label" id="addSet" type="button">+ Add set</button>
         <button class="pill label" id="remSet" type="button">− Remove set</button>
       </div>
-      <div style="font-size:12px" class="muted">Use 3 to 5 sets. Add weight each set until the last one is your top set.</div>
+      <div style="font-size:12px" class="muted">Add or remove sets as needed, up to 5. Log the weight you used for each set.</div>
     </div>
 
     <div class="pad stack sec-gap-lg">
@@ -249,6 +256,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
   </main>
 </div>
 
+<div class="sheet" id="picker" hidden role="dialog" aria-label="Choose a workout">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="label">Choose a workout</div>
+    <button class="pill label" type="button" id="pickerClose">Close</button></div>
+  <div id="pickerList" class="stack" style="overflow:auto;max-height:65vh;gap:14px"></div>
+</div>
 <div class="sheet" id="sheet" hidden role="dialog" aria-label="Rows to copy">
   <div class="label">Select and copy these rows</div>
   <pre id="paste"></pre>
@@ -315,21 +327,25 @@ var state = {date:"", bw:"", notes:"", sets:{}, count:{}};
 function load(){ try{ var s = localStorage.getItem(KEY); if(s) state = Object.assign(state, JSON.parse(s)); }catch(e){} state.sets = state.sets || {}; state.count = state.count || {}; }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 function key(lift,i){ return lift.id+"-"+(i+1); }
-function setCount(lift){ var n = state.count[lift.id] || lift.sets.length; return Math.max(MIN_SETS, Math.min(MAX_SETS, n)); }
+function minSets(lift){ return Math.min(MIN_SETS, lift.sets.length); }
+function setCount(lift){ var n = state.count[lift.id] || lift.sets.length; return Math.max(minSets(lift), Math.min(MAX_SETS, n)); }
 function repTarget(lift, i){ var v = i < lift.sets.length ? lift.sets[i] : lift.sets[lift.sets.length-1]; return v; }
-function targetText(v){ return v === "max" ? "Max reps" : typeof v === "number" ? v+" reps" : String(v); }
+function targetText(v){ return v === "max" ? "Max reps" : typeof v === "number" ? v+" reps" : String(v == null ? "" : v); }
 function liftTag(lift){ var s = lift.sets, same = s.every(function(x){ return x === s[0]; });
-  return same && typeof s[0] === "number" ? s.length+" × "+s[0] : s.join(", "); }
+  if(same && (s[0] === "" || s[0] == null)) return s.length+(s.length === 1 ? " set" : " sets");
+  return same ? s.length+" × "+s[0] : s.join(", "); }
 function workoutLabel(w){ return String(w.program||"").replace(/\bPhase\s*/i,"P")+" W"+w.week+" D"+w.day+" "+w.title; }
 function isLogged(r){ return r && (r.d || (r.w && r.r)); }
 
 /* ---------- TODAY ---------- */
 function itemLabel(it){ if(typeof it === "string") return it;
-  var lead = it.time != null ? fmtTime(it.time)+" " : it.reps != null ? it.reps+" " : ""; return lead + it.name; }
+  if(it.reps === "max") return "Max " + it.name;
+  var lead = it.reps != null ? it.reps+" " : it.time != null ? fmtTime(it.time)+" " : it.dist ? it.dist+" " : ""; return lead + it.name; }
 function itemSub(it){ if(typeof it === "string") return ""; var p = []; if(it.note) p.push(it.note); if(it.alt) p.push("Option: "+it.alt); return p.join(". "); }
 function secTags(s){
   var t = [];
-  if(s.type === "strength") t.push(["mint", (s.goal && (s.goal.match(/\d+RM/)||[])[0]) || s.goal || "Lifts"]);
+  if(s.type === "strength") t.push(["mint", s.badge || (s.goal && (s.goal.match(/\d+RM/)||[])[0]) || s.goal || "Lifts"]);
+  else if(s.badge) t.push([s.optional ? "sun" : "white", s.badge+(s.optional ? " · Optional" : "")]);
   else if(s.rounds) t.push([s.optional ? "sun" : "white", s.rounds+"X"+(s.optional ? " · Optional" : "")]);
   else if(s.optional) t.push(["sun","Optional"]);
   return t;
@@ -341,9 +357,9 @@ function buildToday(){
   (W.sections||[]).forEach(function(s){
     var sub = s.type === "strength"
       ? (s.lifts||[]).map(function(l){ return l.name; }).join(" · ")
-      : s.type === "cooldown" ? (s.items||[]).map(itemLabel).join(" · ")
+      : (s.type === "cooldown" || (s.items||[]).length <= 1) ? (s.items||[]).map(itemLabel).join(" · ")
       : (s.items||[]).length+" moves"+(s.rounds ? " · "+s.rounds+" rounds" : "");
-    var surface = s.type === "cooldown" ? "gray" : (s.type === "circuit" && firstCircuit && !s.optional) ? "lav" : "";
+    var surface = (s.type === "cooldown" || s.cool || s.name === "Rest") ? "gray" : (s.type === "circuit" && firstCircuit && !s.optional) ? "lav" : "";
     if(s.type === "circuit" && !s.optional) firstCircuit = false;
 
     var head = el("div","sec-head");
@@ -353,7 +369,7 @@ function buildToday(){
     head.appendChild(right);
 
     if(s.type === "strength"){
-      var a = el("a","card sec"); a.href = "#/lift/1"; a.setAttribute("aria-label", s.name+": log your lifts");
+      var a = el("a","card sec"); a.href = "#/lift/"+(LIFTS.indexOf(s.lifts[0])+1); a.setAttribute("aria-label", s.name+": log your lifts");
       var arrow = el("span"); arrow.setAttribute("aria-hidden","true");
       arrow.innerHTML = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg>';
       right.appendChild(arrow); a.appendChild(head); host.appendChild(a);
@@ -362,6 +378,7 @@ function buildToday(){
       var sm = el("summary"); right.appendChild(chev()); sm.appendChild(head); d.appendChild(sm);
       var list = el("div","items");
       if(s.note) list.appendChild(el("span",null,s.note));
+      if(s.rounds && s.type !== "strength") list.appendChild(el("span",null,"Repeat "+s.rounds+" times."));
       (s.items||[]).forEach(function(it){
         var row = el("div"); row.appendChild(el("b",null,itemLabel(it)));
         var x = itemSub(it); if(x) row.appendChild(el("span",null,x)); list.appendChild(row);
@@ -379,7 +396,9 @@ function showLift(n){
   $("liftPill").textContent = "Lift "+(cur+1)+" of "+LIFTS.length;
   $("liftName").textContent = lift.name;
   $("liftTag").textContent = liftTag(lift);
-  var note = []; if(lift.alt) note.push("Option: "+lift.alt); if(lift.note) note.push(lift.note);
+  var note = []; var sec = (W.sections||[]).filter(function(s){ return (s.lifts||[]).indexOf(lift) >= 0; })[0];
+  if(sec && sec.note) note.push(sec.name+": "+sec.note.replace(/\.$/,""));
+  if(lift.alt) note.push("Option: "+lift.alt); if(lift.note) note.push(lift.note);
   $("liftNote").textContent = note.join(". ");
   $("liftNote").hidden = !note.length;
   drawSets();
@@ -411,7 +430,7 @@ function drawSets(){
   var n = setCount(lift);
   for(var i=0;i<n;i++) host.appendChild(renderSet(lift,i));
   $("addSet").disabled = n >= MAX_SETS;
-  $("remSet").disabled = n <= MIN_SETS;
+  $("remSet").disabled = n <= minSets(lift);
   $("addSet").setAttribute("aria-label","Add a set to "+lift.name);
   remArmed = false; $("remSet").textContent = "− Remove set";
 }
@@ -422,14 +441,14 @@ $("remSet").onclick = function(){
     remArmed = true; this.textContent = "Tap again to remove"; clearTimeout(remT);
     var b = this; remT = setTimeout(function(){ remArmed = false; b.textContent = "− Remove set"; }, 3000); return;
   }
-  delete state.sets[k]; state.count[l.id] = Math.max(MIN_SETS, n-1); save(); drawSets(); prog();
+  delete state.sets[k]; state.count[l.id] = Math.max(minSets(l), n-1); save(); drawSets(); prog();
 };
 function renderSet(lift, i){
   var k = key(lift,i), rec = state.sets[k] || {}, tgt = repTarget(lift,i);
   var row = el("div","set"+(rec.d ? " done" : ""));
   row.appendChild(el("div","num",String(i+1)));
   row.appendChild(numField("Set "+(i+1)+" weight, "+lift.name,"decimal",k,"w","lb"));
-  row.appendChild(numField("Set "+(i+1)+" reps, "+lift.name+". Target "+targetText(tgt),"numeric",k,"r", tgt === "max" ? "max" : String(tgt)));
+  row.appendChild(numField("Set "+(i+1)+" reps, "+lift.name+". Target "+targetText(tgt),"numeric",k,"r", tgt === "max" ? "max" : (tgt === "" || tgt == null) ? "reps" : String(tgt)));
   var c = el("button","chk"); c.type = "button"; c.appendChild(tick());
   c.setAttribute("aria-label","Set "+(i+1)+" done");
   c.setAttribute("aria-pressed", rec.d ? "true" : "false");
@@ -438,7 +457,7 @@ function renderSet(lift, i){
     c.setAttribute("aria-pressed", r.d ? "true" : "false"); row.classList.toggle("done", !!r.d); save(); prog();
   };
   row.appendChild(c);
-  if(tgt === "max" || typeof tgt !== "number") row.appendChild(el("div","tgt muted","Target: "+targetText(tgt)));
+  if(tgt === "max" || (typeof tgt !== "number" && tgt !== "" && tgt != null)) row.appendChild(el("div","tgt muted","Target: "+targetText(tgt)));
   return row;
 }
 function numField(label, mode, k, f, ph){
@@ -454,7 +473,8 @@ function numField(label, mode, k, f, ph){
 function prog(){
   var total = 0, done = 0;
   LIFTS.forEach(function(l){ for(var i=0;i<setCount(l);i++){ total++; if(isLogged(state.sets[key(l,i)])) done++; } });
-  $("progress").textContent = done+" of "+total+" strength sets logged";
+  $("progress").textContent = LIFTS.length ? done+" of "+total+" strength sets logged" : "No lifts to log today";
+  $("start").hidden = !LIFTS.length;
   var first = 0;
   for(var j=0;j<LIFTS.length;j++){ var l = LIFTS[j], all = true; for(var i=0;i<setCount(l);i++) if(!isLogged(state.sets[key(l,i)])) all = false; if(!all){ first = j; break; } first = j; }
   $("start").textContent = done === 0 ? "Start workout" : done === total ? "Review lifts" : "Resume workout";
@@ -504,6 +524,35 @@ function route(){
 }
 window.addEventListener("hashchange", route);
 
+/* ---------- workout picker ---------- */
+var INDEX = null;
+function openPicker(){
+  var list = $("pickerList");
+  function draw(ix){
+    list.textContent = "";
+    var weeks = {};
+    ix.workouts.forEach(function(x){ (weeks[x.week] = weeks[x.week] || []).push(x); });
+    Object.keys(weeks).sort(function(a,b){ return a-b; }).forEach(function(wk){
+      var box = el("div","wk"); box.appendChild(el("div","label","Week "+wk));
+      var grid = el("div","days");
+      weeks[wk].forEach(function(x){
+        var b = el("a","dayb"+(x.rest ? " rest" : "")); b.href = "?w="+encodeURIComponent(x.id);
+        if(W && x.id === W.__id) b.setAttribute("aria-current","true");
+        b.appendChild(el("b",null,"Day "+x.day)); b.appendChild(el("span",null,x.title+(x.optional ? " (optional)" : "")));
+        grid.appendChild(b);
+      });
+      box.appendChild(grid); list.appendChild(box);
+    });
+    $("picker").hidden = false;
+    var curr = list.querySelector("[aria-current=true]"); if(curr) curr.scrollIntoView({block:"center"});
+  }
+  if(INDEX) return draw(INDEX);
+  fetch("workouts/index.json").then(function(r){ return r.json(); }).then(function(ix){ INDEX = ix; draw(ix); })
+    .catch(function(){ toast("Couldn't load the workout list. Check your connection."); });
+}
+$("dayPill").onclick = openPicker;
+$("pickerClose").onclick = function(){ $("picker").hidden = true; };
+
 /* ---------- boot ---------- */
 function start(w){
   W = w; KEY = "workoutlog-"+w.__id+"-v1"; load();
@@ -514,12 +563,22 @@ function start(w){
   var mq = "Week "+w.week+(goal ? " · "+goal : "")+" · "+w.title;
   var span = el("span",null,mq), track = $("marquee");
   for(var i=0;i<6;i++) track.appendChild(span.cloneNode(true));
-  $("phasePill").textContent = String(w.program||"").replace(/^.*?(Phase\s*\d+).*$/i,"$1") || "Week "+w.week;
-  $("dayPill").textContent = "Day "+w.day;
+  $("dayPill").textContent = "Week "+w.week+" · Day "+w.day+" ▾";
+  $("dayPill").setAttribute("aria-label", "Week "+w.week+", day "+w.day+". Choose another workout");
+  try{ localStorage.setItem(LAST_KEY, w.__id); }catch(e){}
   $("title").textContent = w.title;
   var rm = goal.match(/(\d+)RM/); $("coin").textContent = rm ? rm[1] : String(w.day);
-  $("tagline").textContent = w.intro || "";
+  $("tagline").textContent = w.intro || (LIFTS.length
+    ? LIFTS.length+(LIFTS.length === 1 ? " lift" : " lifts")+" to log. Add weight when the last reps start feeling easy."
+    : "No lifts to log today. Open each card for the moves.");
   buildToday();
+  if(w.rest || !(w.sections||[]).length){
+    ["metaCard","startRow","endCard","sheetCard"].forEach(function(x){ var n = $(x); if(n) n.hidden = true; });
+  }
+  if(!(w.sections||[]).length){
+    var rc = el("div","card sec gray"); rc.appendChild(el("b",null,"Nothing to log today")); rc.appendChild(el("div",null,"Pick another day with the Week · Day button if you're training anyway."));
+    $("sections").appendChild(rc);
+  }
   $("date").value = state.date; $("bw").value = state.bw; $("notes").value = state.notes;
   $("date").oninput = function(){ state.date = this.value; save(); };
   $("bw").oninput = function(){ state.bw = this.value; save(); };
@@ -527,7 +586,9 @@ function start(w){
   route();
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
 }
-var id = (new URLSearchParams(location.search).get("w") || DEFAULT_WORKOUT).replace(/[^a-z0-9-]/gi,"");
+var LAST_KEY = "workoutlog-last";
+var last = null; try{ last = localStorage.getItem(LAST_KEY); }catch(e){}
+var id = (new URLSearchParams(location.search).get("w") || last || DEFAULT_WORKOUT).replace(/[^a-z0-9-]/gi,"");
 fetch("workouts/"+id+".json", {cache:"no-cache"})
   .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
   .then(function(w){ w.__id = id; start(w); })

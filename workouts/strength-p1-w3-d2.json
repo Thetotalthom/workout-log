@@ -1,0 +1,118 @@
+{
+ "program": "Strength Phase 1",
+ "week": 3,
+ "day": 2,
+ "title": "Pull Lower",
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Warm-Up",
+   "items": [
+    {
+     "name": "Knuckle Drags",
+     "reps": 10
+    },
+    {
+     "name": "Soldier Kicks",
+     "reps": 10
+    },
+    {
+     "name": "Barbell RDL",
+     "reps": 10
+    },
+    {
+     "name": "Empty Bar Hang Clean",
+     "reps": 10
+    }
+   ],
+   "rounds": 3
+  },
+  {
+   "type": "strength",
+   "name": "Strength",
+   "lifts": [
+    {
+     "id": "sumo-stance-deadlift",
+     "name": "Sumo Stance Deadlift",
+     "sets": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "alt": "Modified Traditional Barbell Deadlift (Back Friendly)",
+     "note": "RPE 7–8, aim for 6–8 reps"
+    },
+    {
+     "id": "single-leg-hip-thrust-3-second-isometric",
+     "name": "Single Leg Hip Thrust + 3 Second Isometric",
+     "sets": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "alt": "Weighted Hip Thrust (Back on Bench) (Easier)",
+     "note": "RPE 7–8, aim for 6–8 reps. Each side"
+    },
+    {
+     "id": "barbell-hang-clean",
+     "name": "Barbell Hang Clean",
+     "sets": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "note": "RPE 7–8, aim for 6–8 reps"
+    },
+    {
+     "id": "alternate-modified-barbell-power-clean-back-friendly",
+     "name": "Alternate: Modified Barbell Power Clean (Back Friendly)",
+     "sets": [
+      6,
+      6,
+      6,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "type": "circuit",
+   "name": "For Time",
+   "items": [
+    {
+     "name": "Kettlebell Swing",
+     "reps": 40
+    },
+    {
+     "name": "Single Arm Alternating DB Clean",
+     "reps": 40
+    },
+    {
+     "name": "Burpee",
+     "reps": 5,
+     "alt": "Incline Burpee to Calf Raise (Easier)"
+    }
+   ],
+   "note": "Finish every round as fast as you can while keeping good form. Put your time in session notes."
+  },
+  {
+   "type": "circuit",
+   "name": "Cool-Down",
+   "items": [
+    {
+     "name": "Guided yoga flow"
+    }
+   ],
+   "cool": true
+  }
+ ],
+ "equipment": [
+  "barbell",
+  "dumbbells",
+  "kettlebells"
+ ],
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}

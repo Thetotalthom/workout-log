@@ -1,0 +1,144 @@
+{
+ "program": "Strength Phase 1",
+ "week": 8,
+ "day": 2,
+ "title": "Pull Lower",
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Warm-Up",
+   "items": [
+    {
+     "name": "Knuckle Drags",
+     "reps": 10
+    },
+    {
+     "name": "Soldier Kicks",
+     "reps": 10
+    },
+    {
+     "name": "Barbell RDL",
+     "reps": 10
+    },
+    {
+     "name": "Empty Bar Hang Clean",
+     "reps": 10
+    }
+   ],
+   "rounds": 3
+  },
+  {
+   "type": "strength",
+   "name": "Strength",
+   "lifts": [
+    {
+     "id": "traditional-barbell-deadlift",
+     "name": "Traditional Barbell Deadlift",
+     "sets": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "alt": "Modified Traditional Barbell Deadlift (Back Friendly)",
+     "note": "RPE 10, aim for 3–7 reps"
+    },
+    {
+     "id": "barbell-power-clean",
+     "name": "Barbell Power Clean",
+     "sets": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "alt": "Modified Barbell Power Clean (Back Friendly)",
+     "note": "RPE 10, aim for 3–7 reps"
+    },
+    {
+     "id": "barbell-hip-thrust",
+     "name": "Barbell Hip Thrust",
+     "sets": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "note": "RPE 8–9, aim for 3–8 reps"
+    },
+    {
+     "id": "b-stance-rdl",
+     "name": "B Stance RDL",
+     "sets": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "alt": "Modified DB Romanian Deadlift (Back Friendly)",
+     "note": "RPE 8–9, aim for 8–10 reps. Each side"
+    }
+   ]
+  },
+  {
+   "type": "circuit",
+   "name": "Circuit 1",
+   "items": [
+    {
+     "name": "Swiss Ball Hamstring Curls",
+     "reps": 8,
+     "alt": "Hamstring Walk Out (Equipment); Laying Hamstring Curl (Equipment); Banded Donkey Kick (Glute Extension) (Easier)"
+    },
+    {
+     "name": "Deadlift High Pull",
+     "reps": 10,
+     "alt": "Low Pull (Shoulder)"
+    },
+    {
+     "name": "Barbell Thruster",
+     "reps": 6,
+     "alt": "Modified Barbell Front Squat (Knee/Shldr); Thrusters (Dumbbells)"
+    },
+    {
+     "name": "Rest",
+     "time": 60
+    }
+   ],
+   "rounds": 3
+  },
+  {
+   "type": "circuit",
+   "name": "Cool-Down",
+   "items": [
+    {
+     "name": "Standing Hamstring Stretch",
+     "time": 30,
+     "note": "Each side",
+     "alt": "Lying Hamstring Stretch (Supine)"
+    },
+    {
+     "name": "Double Knee to Chest",
+     "time": 30,
+     "alt": "Hip Hinge to Deep Squat to Stand (Standing)"
+    },
+    {
+     "name": "Pretzel Piriformis Stretch",
+     "time": 30,
+     "note": "Each side",
+     "alt": "Hooklying Piriformis Stretch (Easier)"
+    }
+   ],
+   "rounds": 2,
+   "cool": true
+  }
+ ],
+ "equipment": [
+  "barbell",
+  "bench",
+  "dumbbells",
+  "stability ball"
+ ],
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}

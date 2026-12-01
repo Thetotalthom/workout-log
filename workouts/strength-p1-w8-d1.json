@@ -1,0 +1,149 @@
+{
+ "program": "Strength Phase 1",
+ "week": 8,
+ "day": 1,
+ "title": "Push Upper",
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Warm-Up",
+   "items": [
+    {
+     "name": "Pass Through",
+     "reps": 10
+    },
+    {
+     "name": "Around the World Circle",
+     "reps": 10
+    },
+    {
+     "name": "Incline Slow Eccentric Pushup",
+     "reps": 5
+    },
+    {
+     "name": "Active Samson Stretch",
+     "reps": 10
+    }
+   ],
+   "rounds": 3
+  },
+  {
+   "type": "strength",
+   "name": "Strength",
+   "lifts": [
+    {
+     "id": "flat-barbell-bench-press",
+     "name": "Flat Barbell Bench Press",
+     "sets": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "alt": "Modified Barbell Bench Press (Shoulder)",
+     "note": "RPE 10, aim for 3–7 reps"
+    },
+    {
+     "id": "barbell-overhead-press-strict-press",
+     "name": "Barbell Overhead Press (Strict Press)",
+     "sets": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "alt": "Shoulder Press (Dumbbells)",
+     "note": "RPE 10, aim for 3–7 reps"
+    },
+    {
+     "id": "hanging-tricep-dip",
+     "name": "Hanging Tricep Dip",
+     "sets": [
+      6,
+      6,
+      6,
+      6,
+      6
+     ],
+     "alt": "Tricep Dips (Shoulder)",
+     "note": "About 90% of your max reps"
+    },
+    {
+     "id": "incline-chest-press",
+     "name": "Incline Chest Press",
+     "sets": [
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "alt": "Modified Incline Chest Press (Shoulder)",
+     "note": "RPE 8–9, aim for 5–10 reps"
+    }
+   ]
+  },
+  {
+   "type": "circuit",
+   "name": "AMRAP 12 min",
+   "items": [
+    {
+     "name": "Jump Rope Single Unders",
+     "reps": 45,
+     "alt": "Mini Squat to Calf Raise (Low Impact)"
+    },
+    {
+     "name": "Wall Balls",
+     "reps": 15,
+     "alt": "Modified Wall Ball (Knee Friendly)"
+    },
+    {
+     "name": "Pushups",
+     "reps": 5,
+     "alt": "Incline Pushup (Easier)"
+    }
+   ],
+   "badge": "AMRAP",
+   "note": "As many rounds as you can in the time. Put your round count in session notes."
+  },
+  {
+   "type": "circuit",
+   "name": "Stretching",
+   "items": [
+    {
+     "name": "Oscillating Chest and Bicep Stretch",
+     "time": 30,
+     "note": "Each side",
+     "alt": "Doorway Chest Stretch (Easier)"
+    },
+    {
+     "name": "Foam Roll Chest Stretch",
+     "time": 30,
+     "alt": "Doorway Chest Stretch"
+    },
+    {
+     "name": "Tricep Stretch",
+     "time": 30,
+     "note": "Each side",
+     "alt": "Floor Tricep Stretch (Shoulder)"
+    }
+   ],
+   "rounds": 2,
+   "cool": true
+  }
+ ],
+ "equipment": [
+  "barbell",
+  "bench",
+  "dip bar",
+  "dumbbells",
+  "elevated surface",
+  "foam roller",
+  "jump rope",
+  "medicine ball",
+  "stick"
+ ],
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}

@@ -1,0 +1,90 @@
+{
+ "program": "Strength Phase 1",
+ "week": 6,
+ "day": 3,
+ "title": "MetCon",
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Warm-Up",
+   "items": [
+    {
+     "name": "Barbell Good Morning",
+     "reps": 10
+    },
+    {
+     "name": "Air Squat",
+     "reps": 10
+    },
+    {
+     "name": "High Knees",
+     "reps": 30
+    },
+    {
+     "name": "Around the World Circle",
+     "reps": 10
+    },
+    {
+     "name": "Jumping Jacks",
+     "reps": 15
+    }
+   ],
+   "rounds": 3
+  },
+  {
+   "type": "circuit",
+   "name": "AMRAP 25 min",
+   "items": [
+    {
+     "name": "Medium Intensity Steady State Cardio",
+     "time": 60
+    },
+    {
+     "name": "Wall Balls",
+     "reps": 20,
+     "alt": "Modified Wall Ball (Knee Friendly)"
+    },
+    {
+     "name": "Dumbbell Bentover Row",
+     "reps": 15
+    },
+    {
+     "name": "Chest to Floor Burpees",
+     "reps": 10,
+     "alt": "Burpee (Easier)"
+    }
+   ],
+   "badge": "AMRAP",
+   "note": "As many rounds as you can in the time. Put your round count in session notes."
+  },
+  {
+   "type": "circuit",
+   "name": "Cool-Down",
+   "items": [
+    {
+     "name": "Breathing in Quadruped",
+     "time": 30,
+     "alt": "Breathing in Supine (Knee Friendly)"
+    },
+    {
+     "name": "Kneeling Cat Cow",
+     "time": 30,
+     "alt": "Standing Cat Cow (Knee Friendly)"
+    },
+    {
+     "name": "Mid Back Stretch",
+     "time": 30,
+     "alt": "Double Pendulum Stretch (Dumbbells)"
+    }
+   ],
+   "rounds": 2,
+   "cool": true
+  }
+ ],
+ "equipment": [
+  "barbell",
+  "dumbbells",
+  "medicine ball"
+ ],
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}

@@ -1,0 +1,110 @@
+{
+ "program": "Strength Phase 1",
+ "week": 1,
+ "day": 3,
+ "title": "Pull Upper",
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Warm-Up",
+   "items": [
+    {
+     "name": "Elbow Rotations",
+     "reps": 10
+    },
+    {
+     "name": "Mid Back Rotations",
+     "reps": 10
+    },
+    {
+     "name": "Empty Bar Hang Clean",
+     "reps": 10
+    },
+    {
+     "name": "Dead Hang",
+     "time": 5,
+     "note": "Build up: 5 sec, 10 sec, 15 sec"
+    }
+   ],
+   "rounds": 3
+  },
+  {
+   "type": "strength",
+   "name": "Strength",
+   "lifts": [
+    {
+     "id": "pullups-supinated",
+     "name": "Pullups (Supinated)",
+     "sets": [
+      5,
+      5,
+      "max"
+     ],
+     "alt": "Pullups (Pronated + Banded) (Easier); Inverted Rows (Easier)"
+    },
+    {
+     "id": "single-arm-bench-assisted-bentover-row",
+     "name": "Single Arm Bench Assisted Bentover Row",
+     "sets": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "note": "Build to your 5-rep max. Each side"
+    },
+    {
+     "id": "farmer-s-carry",
+     "name": "Farmer's Carry",
+     "sets": [
+      "",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "type": "circuit",
+   "name": "Finisher",
+   "items": [
+    {
+     "name": "Bicep Curl",
+     "reps": 10,
+     "alt": "Bicep Curl Pulses (Shoulder)"
+    },
+    {
+     "name": "Burpee",
+     "reps": 10,
+     "alt": "Incline Burpee to Calf Raise (Easier)"
+    },
+    {
+     "name": "Bentover Rear Delt Fly",
+     "reps": 10,
+     "alt": "Dumbbell Bentover Row (Shoulder)"
+    }
+   ],
+   "rounds": 3,
+   "optional": true
+  },
+  {
+   "type": "circuit",
+   "name": "Cool-Down",
+   "items": [
+    {
+     "name": "Guided yoga flow"
+    }
+   ],
+   "cool": true
+  }
+ ],
+ "intro": "Baseline week. Build over 3 to 5 sets to a 5-rep max: a weight you can lift 5 times with good form, but not 6. Use a spotter, and keep the exercise order the same when you retest.",
+ "equipment": [
+  "barbell",
+  "dumbbells",
+  "elevated surface",
+  "pull up bar",
+  "stick"
+ ],
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}

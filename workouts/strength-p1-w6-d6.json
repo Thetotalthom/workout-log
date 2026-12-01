@@ -1,0 +1,137 @@
+{
+ "program": "Strength Phase 1",
+ "week": 6,
+ "day": 6,
+ "title": "Accessory",
+ "optional": true,
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Warm-Up",
+   "items": [
+    {
+     "name": "Cardio Warm Up",
+     "time": 300
+    }
+   ]
+  },
+  {
+   "type": "strength",
+   "name": "Superset 1",
+   "lifts": [
+    {
+     "id": "superman-contractions",
+     "name": "Superman Contractions",
+     "sets": [
+      15,
+      15,
+      15
+     ]
+    },
+    {
+     "id": "hollow-hold",
+     "name": "Hollow Hold",
+     "sets": [
+      "15 sec",
+      "15 sec",
+      "15 sec"
+     ],
+     "alt": "Modified Hollow Hold (Easier)"
+    }
+   ],
+   "rounds": 3,
+   "note": "Alternate between these lifts, one set of each, then repeat.",
+   "badge": "3X"
+  },
+  {
+   "type": "strength",
+   "name": "Strength",
+   "lifts": [
+    {
+     "id": "isometric-external-rotation-raise",
+     "name": "Isometric External Rotation Raise",
+     "sets": [
+      10,
+      10
+     ]
+    },
+    {
+     "id": "external-rotation-at-90-abduction",
+     "name": "External Rotation at 90° Abduction",
+     "sets": [
+      10,
+      10
+     ],
+     "note": "Each side"
+    },
+    {
+     "id": "barbell-overhead-squat",
+     "name": "Barbell Overhead Squat",
+     "sets": [
+      10,
+      10,
+      10
+     ],
+     "alt": "Modified Barbell Overhead Squat (Knee Friendly)"
+    }
+   ]
+  },
+  {
+   "type": "strength",
+   "name": "Superset 2",
+   "lifts": [
+    {
+     "id": "x-band-walk",
+     "name": "X-Band Walk",
+     "sets": [
+      10,
+      10
+     ],
+     "alt": "Banded Crab Walk (Bands)"
+    },
+    {
+     "id": "side-plank",
+     "name": "Side Plank",
+     "sets": [
+      "25 sec",
+      "25 sec"
+     ],
+     "alt": "Side Plank Modification (Easier)",
+     "note": "Each side"
+    }
+   ],
+   "rounds": 2,
+   "note": "Alternate between these lifts, one set of each, then repeat.",
+   "badge": "2X"
+  },
+  {
+   "type": "circuit",
+   "name": "Cool-Down",
+   "items": [
+    {
+     "name": "Cobra Stretch",
+     "time": 30,
+     "alt": "Kneeling Hip Flexor Stretch (Easier)"
+    },
+    {
+     "name": "Open Book",
+     "time": 30,
+     "note": "Each side",
+     "alt": "Doorway Chest Stretch (Equipment)"
+    },
+    {
+     "name": "Happy Baby",
+     "time": 30,
+     "alt": "Double Knee to Chest (Easier)"
+    }
+   ],
+   "rounds": 2,
+   "cool": true
+  }
+ ],
+ "equipment": [
+  "barbell",
+  "long resistance band"
+ ],
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}

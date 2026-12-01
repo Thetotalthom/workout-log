@@ -1,0 +1,127 @@
+{
+ "program": "Strength Phase 1",
+ "week": 1,
+ "day": 4,
+ "title": "Push Lower",
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Warm-Up",
+   "items": [
+    {
+     "name": "Mini Squat to Calf Raise",
+     "reps": 5
+    },
+    {
+     "name": "Mini Bodyweight Alternating Lunge",
+     "reps": 20
+    },
+    {
+     "name": "Active Samson Stretch",
+     "reps": 10
+    },
+    {
+     "name": "Elbow Rotations",
+     "reps": 10
+    }
+   ],
+   "rounds": 3
+  },
+  {
+   "type": "strength",
+   "name": "Strength",
+   "lifts": [
+    {
+     "id": "barbell-back-squat",
+     "name": "Barbell Back Squat",
+     "sets": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "note": "Build to your 5-rep max"
+    },
+    {
+     "id": "barbell-front-squat",
+     "name": "Barbell Front Squat",
+     "sets": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "note": "Build to your 5-rep max"
+    },
+    {
+     "id": "leg-press",
+     "name": "Leg Press",
+     "sets": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "alt": "Smith Machine Squat (Equipment); Bulgarian Split Squat (Dumbbells)",
+     "note": "Build to your 5-rep max"
+    }
+   ]
+  },
+  {
+   "type": "circuit",
+   "name": "Finisher",
+   "items": [
+    {
+     "name": "Air Squat",
+     "reps": 15,
+     "alt": "Modified Air Squat (Knee Friendly)"
+    },
+    {
+     "name": "Bicycle Crunches",
+     "reps": 30,
+     "alt": "Modified Bicycle Crunches - Supine Marching (Core/Easier); Hooklying Static Arms Knees Marching (Core/Easiest)"
+    },
+    {
+     "name": "Weighted Reverse Lunge",
+     "reps": 10,
+     "note": "Each side",
+     "alt": "Limited Depth Reverse Lunge (Knee Friendly); Weighted Step-Ups (No Lunge)"
+    }
+   ],
+   "rounds": 3,
+   "optional": true
+  },
+  {
+   "type": "circuit",
+   "name": "Cool-Down",
+   "items": [
+    {
+     "name": "Lying Quad Stretch",
+     "time": 30,
+     "note": "Each side",
+     "alt": "Standing Quad Stretch (Knee Friendly)"
+    },
+    {
+     "name": "Standing Soleus Stretch",
+     "time": 30,
+     "note": "Each side",
+     "alt": "Wall Gastroc Stretch (Easier)"
+    },
+    {
+     "name": "Child's Pose",
+     "time": 30,
+     "alt": "Child's Pose Modification (Core Friendly)"
+    }
+   ],
+   "rounds": 2,
+   "cool": true
+  }
+ ],
+ "intro": "Baseline week. Build over 3 to 5 sets to a 5-rep max: a weight you can lift 5 times with good form, but not 6. Use a spotter, and keep the exercise order the same when you retest.",
+ "equipment": [
+  "barbell",
+  "dumbbells",
+  "leg press machine"
+ ],
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}

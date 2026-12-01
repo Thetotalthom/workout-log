@@ -1,0 +1,142 @@
+{
+ "program": "Strength Phase 1",
+ "week": 5,
+ "day": 5,
+ "title": "Push Lower",
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Warm-Up",
+   "items": [
+    {
+     "name": "Mini Squat to Calf Raise",
+     "reps": 5
+    },
+    {
+     "name": "Mini Bodyweight Alternating Lunge",
+     "reps": 20
+    },
+    {
+     "name": "Active Samson Stretch",
+     "reps": 10
+    },
+    {
+     "name": "Elbow Rotations",
+     "reps": 10
+    }
+   ],
+   "rounds": 3
+  },
+  {
+   "type": "strength",
+   "name": "Strength",
+   "lifts": [
+    {
+     "id": "leg-press",
+     "name": "Leg Press",
+     "sets": [
+      5,
+      5,
+      5
+     ],
+     "alt": "Smith Machine Squat (Equipment); Deep Barbell Back Squat (Equipment); Modified Barbell Back Squat (Back)",
+     "note": "RPE 7–8, aim for 5–9 reps"
+    },
+    {
+     "id": "barbell-front-squat",
+     "name": "Barbell Front Squat",
+     "sets": [
+      5,
+      5,
+      5
+     ],
+     "alt": "Modified Barbell Front Squat (Knee)",
+     "note": "RPE 7–8, aim for 5–9 reps"
+    },
+    {
+     "id": "barbell-calf-raise",
+     "name": "Barbell Calf Raise",
+     "sets": [
+      8,
+      8,
+      8
+     ],
+     "alt": "Dumbbell Calf Raises (Dumbbells)",
+     "note": "RPE 7–8, aim for 8–12 reps"
+    },
+    {
+     "id": "walking-lunges",
+     "name": "Walking Lunges",
+     "sets": [
+      12,
+      12,
+      12
+     ],
+     "note": "RPE 7–8, aim for 12–18 reps"
+    }
+   ]
+  },
+  {
+   "type": "circuit",
+   "name": "AMRAP 10 min",
+   "items": [
+    {
+     "name": "Single Leg Sit to Stand",
+     "reps": 5,
+     "note": "Each side"
+    },
+    {
+     "name": "Medicine Ball Hug Jump Squat",
+     "reps": 10,
+     "alt": "Mini Squat to Calf Raise (Knee)"
+    },
+    {
+     "name": "Bicycle Crunches",
+     "reps": 16,
+     "alt": "Modified Bicycle Crunches - Supine Marching (Easier)"
+    },
+    {
+     "name": "Jump Rope Single Unders",
+     "reps": 20,
+     "alt": "Jumping Jacks (Equipment)"
+    }
+   ],
+   "badge": "AMRAP",
+   "note": "As many rounds as you can in the time. Put your round count in session notes."
+  },
+  {
+   "type": "circuit",
+   "name": "Cool-Down",
+   "items": [
+    {
+     "name": "Lying Quad Stretch",
+     "time": 30,
+     "note": "Each side",
+     "alt": "Standing Quad Stretch (Knee Friendly)"
+    },
+    {
+     "name": "Standing Soleus Stretch",
+     "time": 30,
+     "note": "Each side",
+     "alt": "Wall Gastroc Stretch (Easier)"
+    },
+    {
+     "name": "Child's Pose",
+     "time": 30,
+     "alt": "Child's Pose Modification (Core Friendly)"
+    }
+   ],
+   "rounds": 2,
+   "cool": true
+  }
+ ],
+ "equipment": [
+  "barbell",
+  "dumbbells",
+  "elevated surface",
+  "jump rope",
+  "leg press machine",
+  "medicine ball"
+ ],
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}

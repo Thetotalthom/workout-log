@@ -1,0 +1,127 @@
+{
+ "program": "Strength Phase 1",
+ "week": 5,
+ "day": 1,
+ "title": "Push Upper",
+ "sections": [
+  {
+   "type": "circuit",
+   "name": "Warm-Up",
+   "items": [
+    {
+     "name": "Pass Through",
+     "reps": 10
+    },
+    {
+     "name": "Around the World Circle",
+     "reps": 10
+    },
+    {
+     "name": "Incline Slow Eccentric Pushup",
+     "reps": 5
+    },
+    {
+     "name": "Active Samson Stretch",
+     "reps": 10
+    }
+   ],
+   "rounds": 3
+  },
+  {
+   "type": "strength",
+   "name": "Strength",
+   "lifts": [
+    {
+     "id": "decline-barbell-bench-press",
+     "name": "Decline Barbell Bench Press",
+     "sets": [
+      6,
+      6,
+      6
+     ],
+     "alt": "Modified Decline Barbell Bench Press (Shoulder)",
+     "note": "RPE 9, aim for 6–9 reps"
+    },
+    {
+     "id": "barbell-push-press",
+     "name": "Barbell Push Press",
+     "sets": [
+      6,
+      6,
+      6
+     ],
+     "alt": "Dumbbell Push Press (Dumbbells)",
+     "note": "RPE 9, aim for 6–9 reps"
+    },
+    {
+     "id": "skullcrusher",
+     "name": "Skullcrusher",
+     "sets": [
+      6,
+      6,
+      6
+     ],
+     "alt": "Cable Tricep Pushdown (Equipment)",
+     "note": "RPE 9, aim for 6–9 reps"
+    },
+    {
+     "id": "landmine-press",
+     "name": "Landmine Press",
+     "sets": [
+      6,
+      6,
+      6
+     ],
+     "alt": "Banded Landmine Press (Bands)",
+     "note": "RPE 9, aim for 6–9 reps. Each side"
+    }
+   ]
+  },
+  {
+   "type": "circuit",
+   "name": "Circuit 1",
+   "items": [
+    {
+     "name": "Med Ball Plyo Press",
+     "reps": 10,
+     "alt": "Med Ball Chest Press (Easier)"
+    },
+    {
+     "name": "Alternating Dead Bug",
+     "reps": 10,
+     "alt": "Dying Bug Bent Knee (Easier)"
+    },
+    {
+     "name": "Seated Front Raise",
+     "reps": 10,
+     "alt": "Modified Seated Dumbbell Front Raise (Shoulder)"
+    },
+    {
+     "name": "Pushup Plus",
+     "reps": "max",
+     "alt": "Incline Pushup Plus (Easier)"
+    }
+   ],
+   "rounds": 2
+  },
+  {
+   "type": "circuit",
+   "name": "Cool-Down",
+   "items": [
+    {
+     "name": "Guided yoga flow"
+    }
+   ],
+   "cool": true
+  }
+ ],
+ "equipment": [
+  "barbell",
+  "bench",
+  "dumbbells",
+  "elevated surface",
+  "medicine ball",
+  "stick"
+ ],
+ "source": "Exercise names and sets/reps from Strength Moves Phase 1 (PDF). Cues are written fresh, not copied."
+}
